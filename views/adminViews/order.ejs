@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Order Processing | Jersey Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .chart-container {
+            background-image: linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.02) 5%),
+                linear-gradient(to right, transparent 95%, rgba(0, 0, 0, 0.02) 5%);
+            background-size: 40px 40px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-collapsed {
+                transform: translateX(-100%);
+            }
+
+            .main-expanded {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "surface-container": "#e5eeff",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "surface-tint": "#4f6073",
+                        "on-tertiary-fixed": "#241a00",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed-variant": "#38485a",
+                        "secondary-container": "#446ce4",
+                        "primary-fixed-dim": "#b7c8de",
+                        "on-surface-variant": "#44474c",
+                        "on-tertiary-container": "#4f3e00",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-dim": "#cbdbf5",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffe088",
+                        "secondary": "#2552ca",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#735c00",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed": "#00164e",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "outline-variant": "#c4c6cd",
+                        "on-background": "#0b1c30",
+                        "surface-variant": "#d3e4fe",
+                        "primary": "#041627",
+                        "on-surface": "#0b1c30",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "on-primary": "#ffffff",
+                        "outline": "#74777d",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed": "#d2e4fb",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#0b1d2d",
+                        "inverse-primary": "#b7c8de",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#fffbff",
+                        "inverse-surface": "#213145",
+                        "on-secondary-fixed-variant": "#003baf",
+                        "on-primary-container": "#8192a7",
+                        "surface-container-high": "#dce9ff",
+                        "tertiary-container": "#cca830"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "lg": "24px",
+                        "margin-desktop": "32px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+    <!-- Side Navigation Shell -->
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 bg-black/50 z-[55] hidden lg:hidden" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <!-- SideNavBar -->
+    <%- include('../snippets/adminSidebar.ejs') %>
+
+        <!-- Top Navigation Shell -->
+        <header
+            class="top-nav fixed top-0 right-0 left-0 h-16 bg-surface-container-lowest dark:bg-surface-container-low flex justify-between items-center px-4 lg:px-margin-desktop lg:ml-[280px] border-b border-outline-variant dark:border-outline shadow-sm z-40">
+            <div class="flex items-center gap-4 flex-1">
+                <button class="lg:hidden p-2 hover:bg-surface-container rounded-full text-on-surface-variant"
+                    onclick="toggleSidebar()">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div
+                    class="hidden sm:flex items-center bg-surface-container rounded-full px-4 py-1.5 w-full max-w-md focus-within:ring-2 focus-within:ring-secondary transition-all">
+                    <span class="material-symbols-outlined text-outline">search</span>
+                    <input
+                        class="bg-transparent border-none focus:ring-0 w-full text-body-md text-on-surface-variant placeholder:text-outline"
+                        placeholder="Search orders, customers, or SKUs..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-md">
+                <button
+                    class="hover:bg-surface-container dark:hover:bg-surface-container-high rounded-full p-2 transition-all text-on-surface-variant">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="h-8 w-px bg-outline-variant mx-1"></div>
+                <div class="flex items-center gap-sm cursor-pointer group">
+                    <div class="text-right hidden xl:block">
+                        <p class="font-label-sm text-on-surface leading-none">Marcus Rashford</p>
+                        <p class="text-[10px] text-outline font-bold uppercase tracking-tighter">Fulfillment Lead</p>
+                    </div>
+                    <img alt="Administrator Profile"
+                        class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-surface-container group-hover:border-secondary transition-colors object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrjhFvh8Vx-FtDKILoCQjjQXqq4nE6NtV3_DO4vPTQpdI0SBghLQgiYBy733TNu7e9Nz7EAS6Jv1oTiRCjFuWDo7mqk1-BwQr1tx4veSSKSEFzvb2mE7MTIvY-Tdn6ifQKq4PwtwO-ILMyt8ZZtbn-J3B1jP0D0Obpwrqea097xp1q0VlckwuUotEwJxtlsHpDuO_kH1h5QeBefe81LHU9SyWM1LE_Ox0nfT-w8oCILJv9rVhpd8Qe2UPICVVxmhc4XfYKaPKHWpc" />
+                </div>
+            </div>
+        </header>
+        <!-- Main Content Canvas -->
+        <main class="main-content lg:ml-[280px] mt-16 p-4 sm:p-margin-desktop min-h-screen">
+            <!-- Header Section -->
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-lg gap-4">
+                <div>
+                    <h2
+                        class="font-headline-lg text-headline-lg-mobile sm:text-headline-lg text-primary tracking-tight">
+                        Order Processing</h2>
+                    <p class="font-body-md text-on-surface-variant">Manage and fulfill athlete apparel orders globally.
+                    </p>
+                </div>
+                <div class="flex gap-sm w-full sm:w-auto">
+                    <button
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-md py-2 border-2 border-primary text-primary font-bold rounded-lg hover:bg-primary hover:text-on-primary transition-all active:scale-95">
+                        <span class="material-symbols-outlined text-[18px]">download</span>
+                        <span class="font-label-sm">Export CSV</span>
+                    </button>
+                   
+                    <a href="/admin/new-order"
+                        class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-md py-2 bg-tertiary text-on-tertiary font-bold rounded-lg hover:bg-tertiary-container transition-all active:scale-95 shadow-sm">
+                        <span class="material-symbols-outlined text-[18px]">add</span>
+                        <span class="font-label-sm">New Order</span>
+                </a>
+                </div>
+            </div>
+
+            <!-- Status Filter Tabs -->
+            <div
+                class="flex items-center gap-md sm:gap-lg border-b border-outline-variant mb-lg overflow-x-auto whitespace-nowrap scrollbar-hide">
+
+                <button data-filter="All"
+                    class="order-filter pb-3 border-b-2 border-secondary text-primary font-bold transition-all px-xs">
+
+                    All Orders
+
+                    <span class="ml-1 bg-surface-container-highest px-1.5 py-0.5 rounded text-[10px]">
+                        <%= totalOrders %>
+                    </span>
+
+                </button>
+
+                <button data-filter="Pending"
+                    class="order-filter pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-all px-xs">
+
+                    Pending
+
+                    <span class="ml-1 bg-surface-container px-1.5 py-0.5 rounded text-[10px]">
+                        <%= pendingOrders %>
+                    </span>
+
+                </button>
+
+                <button data-filter="Processing"
+                    class="order-filter pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-all px-xs">
+
+                    Processing
+
+                    <span class="ml-1 bg-surface-container px-1.5 py-0.5 rounded text-[10px]">
+                        <%= processingOrders %>
+                    </span>
+
+                </button>
+
+                <button data-filter="Shipped"
+                    class="order-filter pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-all px-xs">
+
+                    Shipped
+
+                    <span class="ml-1 bg-surface-container px-1.5 py-0.5 rounded text-[10px]">
+                        <%= shippedOrders %>
+                    </span>
+
+                </button>
+
+                <button data-filter="Delivered"
+                    class="order-filter pb-3 border-b-2 border-transparent text-on-surface-variant hover:text-primary transition-all px-xs">
+
+                    Completed
+
+                    <span class="ml-1 bg-surface-container px-1.5 py-0.5 rounded text-[10px]">
+                        <%= completedOrders %>
+                    </span>
+
+                </button>
+
+            </div>
+            <!-- Multi-select Action Bar -->
+            <div class="hidden flex flex-col sm:flex-row items-center justify-between bg-primary-container text-on-primary p-md rounded-xl mb-md gap-4"
+                id="selection-bar">
+                <div class="flex items-center gap-md sm:gap-lg w-full sm:w-auto">
+                    <p class="font-label-sm whitespace-nowrap"><span class="text-tertiary-fixed font-bold"
+                            id="selected-count">0</span> selected</p>
+                    <div class="hidden sm:block h-6 w-px bg-on-primary-container/30"></div>
+                    <div class="flex gap-2 overflow-x-auto">
+                        <button
+                            class="flex items-center gap-1.5 px-3 py-1 bg-on-primary-container/10 hover:bg-on-primary-container/20 rounded-md transition-colors text-label-sm font-semibold whitespace-nowrap">
+                            <span class="material-symbols-outlined text-[18px]">print</span> Print Labels
+                        </button>
+                        <button
+                            class="flex items-center gap-1.5 px-3 py-1 bg-on-primary-container/10 hover:bg-on-primary-container/20 rounded-md transition-colors text-label-sm font-semibold whitespace-nowrap">
+                            <span class="material-symbols-outlined text-[18px]">local_shipping</span> Mark Shipped
+                        </button>
+                    </div>
+                </div>
+                <button class="text-on-primary-container hover:text-on-primary transition-colors self-end sm:self-auto"
+                    onclick="clearSelection()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <!-- Data Table Container -->
+            <div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-md">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[800px]">
+                        <thead>
+                            <tr class="bg-surface-container-low border-b border-outline-variant">
+                                <th class="p-4 w-12 text-center">
+                                    <input
+                                        class="rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer"
+                                        onchange="toggleAllRows(this)" type="checkbox" />
+                                </th>
+                                <th class="p-4 font-label-sm text-outline uppercase">Order ID</th>
+                                <th class="p-4 font-label-sm text-outline uppercase">Customer</th>
+                                <th class="p-4 font-label-sm text-outline uppercase">Date</th>
+                                <th class="p-4 font-label-sm text-outline uppercase">Items</th>
+                                <th class="p-4 font-label-sm text-outline uppercase">Total</th>
+                                <th class="p-4 font-label-sm text-outline uppercase">Status</th>
+                                <th class="p-4 w-16"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/50">
+
+                            <% orders.forEach(order=> { %>
+
+                                <tr data-status="<%= order.orderStatus %>"
+                                    class="data-grid-row hover:bg-surface-container transition-colors group">
+                                    <td class="p-4 text-center">
+
+                                        <input
+                                            class="rounded border-outline-variant text-secondary focus:ring-secondary cursor-pointer"
+                                            name="order-select" onchange="updateSelection()" type="checkbox" />
+
+                                    </td>
+
+                                    <td class="p-4 font-data-mono text-primary font-bold">
+
+                                        <%= order.orderNumber %>
+
+                                    </td>
+
+                                    <td class="p-4">
+
+                                        <div class="flex items-center gap-sm">
+
+                                            <div
+                                                class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-[10px]">
+
+                                                <%= order.customerName ? order.customerName.substring(0,2).toUpperCase()
+                                                    : 'NA' %>
+
+                                            </div>
+
+                                            <div>
+
+                                                <p class="font-body-md font-semibold leading-none">
+
+                                                    <%= order.customerName %>
+
+                                                </p>
+
+                                                <p class="text-[11px] text-outline">
+
+                                                    <%= order.email || 'No Email' %>
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="p-4 text-body-md text-on-surface-variant">
+
+                                        <%= new Date(order.createdAt) .toLocaleDateString() %>
+
+                                    </td>
+
+                                    <td class="p-4 text-body-md">
+
+                                        <% if(order.orderItems.length> 0){ %>
+
+                                            <span class="font-bold">
+
+                                                <%= order.orderItems[0].quantity %>x
+
+                                            </span>
+
+                                            <%= order.orderItems[0].jerseyName %>
+
+                                                (<%= order.orderItems[0].size %>)
+
+                                                    <% if(order.orderItems.length> 1){ %>
+
+                                                        + <%= order.orderItems.length - 1 %> more
+
+                                                            <% } %>
+
+                                                                <% } %>
+
+                                    </td>
+
+                                    <td class="p-4 font-data-mono font-bold">
+
+                                        ₦<%= Number(order.totalAmount).toLocaleString() %>
+
+                                    </td>
+
+                                    <td class="p-4">
+
+                                        <% if(order.orderStatus==='Pending' ){ %>
+
+                                            <span
+                                                class="px-2 py-1 rounded-full bg-red-100 text-red-800 text-[11px] font-bold uppercase tracking-wider">
+
+                                                Pending
+
+                                            </span>
+
+                                            <% } else if(order.orderStatus==='Processing' ){ %>
+
+                                                <span
+                                                    class="px-2 py-1 rounded-full bg-orange-100 text-orange-800 text-[11px] font-bold uppercase tracking-wider">
+
+                                                    Processing
+
+                                                </span>
+
+                                                <% } else if(order.orderStatus==='Shipped' ){ %>
+
+                                                    <span
+                                                        class="px-2 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold uppercase tracking-wider">
+
+                                                        Shipped
+
+                                                    </span>
+
+                                                    <% } else if(order.orderStatus==='Delivered' ){ %>
+
+                                                        <span
+                                                            class="px-2 py-1 rounded-full bg-blue-100 text-blue-800 text-[11px] font-bold uppercase tracking-wider">
+
+                                                            Delivered
+
+                                                        </span>
+
+                                                        <% } else { %>
+
+                                                            <span
+                                                                class="px-2 py-1 rounded-full bg-gray-100 text-gray-800 text-[11px] font-bold uppercase tracking-wider">
+
+                                                                <%= order.orderStatus %>
+
+                                                            </span>
+
+                                                            <% } %>
+
+                                    </td>
+
+                                    <td class="p-4 text-right relative">
+
+                                        <button
+                                            class="row-actions text-outline hover:text-primary transition-colors action-btn">
+
+                                            <span class="material-symbols-outlined">
+                                                more_vert
+                                            </span>
+
+                                        </button>
+
+                                        <div
+                                            class="action-menu hidden absolute right-4 mt-2 w-40 bg-white border border-gray-200 rounded-lg shadow-lg z-50">
+
+                                            <a href="/admin/view-order/<%= order._id %>"
+                                                class="block px-4 py-2 hover:bg-gray-100">
+
+                                                View Order
+
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                <% }) %>
+
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <div
+                    class="p-4 bg-surface-container-low border-t border-outline-variant flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="font-label-sm text-outline">Showing 1 to 4 of 1,248 orders</p>
+                    <div class="flex gap-2">
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all text-outline">
+                            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                        </button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold text-[12px]">1</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all font-bold text-[12px]">2</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all font-bold text-[12px]">3</button>
+                        <button
+                            class="w-8 h-8 flex items-center justify-center rounded-lg border border-outline-variant hover:bg-surface-container transition-all text-outline">
+                            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <!-- Spotlight Section -->
+            <div class="mt-xl grid grid-cols-1 lg:grid-cols-3 gap-lg">
+                <div class="lg:col-span-2 relative overflow-hidden rounded-xl bg-primary group min-h-[300px]">
+                    <img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-60 group-hover:scale-105 transition-transform duration-700"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgphG1xze3Bx0po1or8hkng6aFe5hK8ctPQvoJL0KQ_3mHtMuAODJOwX_rAc4LuzVMouTiCtMZuDV8sCYfyumN9KospmF4QNVOWaSslMVmwVatyt6H-c86_djweSrdcjJ89iTmjopXp_B9z4scz0Dd53jbJHVghHqiPD8EwqzKN5_YLVGAnD7x_4gicZBNinSM-BROM3JbhmCb1PblrCbRw-3wrfih7_dAH5P8VS9VGy8Q5ICZyz0Tq7vU2ASiYe2iFb8UG8GL-lc" />
+                    <div class="relative p-8 sm:p-xl flex flex-col h-full justify-between z-10">
+                        <span
+                            class="inline-block px-3 py-1 bg-tertiary text-on-tertiary font-bold rounded-full text-[10px] w-fit">INVENTORY
+                            ALERT</span>
+                        <div>
+                            <h3 class="font-headline-md text-white mb-sm">Low Stock: Limited Edition Gold Kit</h3>
+                            <p class="text-on-primary-container max-w-sm mb-lg">Only 12 units remaining in European
+                                fulfillment centers. Consider reordering for holiday rush.</p>
+                            <button
+                                class="px-md py-2 bg-white text-primary font-bold rounded-lg hover:bg-surface-container transition-all">Order
+                                Supplies</button>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+                    <div>
+                        <p class="font-label-sm text-outline uppercase tracking-widest mb-sm">Quick Insights</p>
+                        <h4 class="font-headline-md text-primary mb-lg">Logistics Performance</h4>
+                    </div>
+                    <div class="space-y-md">
+                        <div class="flex justify-between items-center">
+                            <span class="text-body-md text-on-surface-variant">Avg. Fulfillment Time</span>
+                            <span class="font-data-mono font-bold text-secondary">1.2 Days</span>
+                        </div>
+                        <div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-secondary h-full w-[85%] rounded-full"></div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-body-md text-on-surface-variant">Order Accuracy</span>
+                            <span class="font-data-mono font-bold text-tertiary">99.4%</span>
+                        </div>
+                        <div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+                            <div class="bg-tertiary h-full w-[99%] rounded-full"></div>
+                        </div>
+                    </div>
+                    <a class="mt-lg text-secondary font-bold font-label-sm flex items-center gap-1 hover:underline"
+                        href="#">
+                        View full report <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </main>
+        <script>
+            function toggleSidebar() {
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.getElementById('sidebar-overlay');
+                sidebar.classList.toggle('sidebar-collapsed');
+                sidebar.classList.toggle('translate-x-0');
+                overlay.classList.toggle('hidden');
+            }
+
+
+            function updateSelection() {
+                const checkboxes = document.getElementsByName('order-select');
+                const selected = Array.from(checkboxes).filter(cb => cb.checked);
+                const selectionBar = document.getElementById('selection-bar');
+                const countDisplay = document.getElementById('selected-count');
+
+                if (selected.length > 0) {
+                    selectionBar.classList.remove('hidden');
+                    countDisplay.textContent = selected.length;
+                } else {
+                    selectionBar.classList.add('hidden');
+                }
+            }
+
+            function toggleAllRows(master) {
+                const checkboxes = document.getElementsByName('order-select');
+                checkboxes.forEach(cb => cb.checked = master.checked);
+                updateSelection();
+            }
+
+            function clearSelection() {
+                const master = document.querySelector('thead input[type="checkbox"]');
+                const checkboxes = document.getElementsByName('order-select');
+                if (master) master.checked = false;
+                checkboxes.forEach(cb => cb.checked = false);
+                updateSelection();
+            }
+
+            // Row selection handling
+            document.querySelectorAll('.data-grid-row').forEach(row => {
+                row.addEventListener('click', (e) => {
+                    if (e.target.type !== 'checkbox' && !e.target.closest('.row-actions')) {
+                        const cb = row.querySelector('input[type="checkbox"]');
+                        cb.checked = !cb.checked;
+                        updateSelection();
+                    }
+                });
+            });
+
+            // Close sidebar on link click (mobile)
+            document.querySelectorAll('.sidebar nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 1024) {
+                        toggleSidebar();
+                    }
+                });
+            });
+        </script>
+
+        <script>
+
+            document.addEventListener("DOMContentLoaded", () => {
+
+                const filterButtons =
+                    document.querySelectorAll(".order-filter");
+
+                const rows =
+                    document.querySelectorAll(".data-grid-row");
+
+                filterButtons.forEach(button => {
+
+                    button.addEventListener("click", () => {
+
+                        const filter =
+                            button.dataset.filter;
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Active Tab Styling
+                        |--------------------------------------------------------------------------
+                        */
+
+                        filterButtons.forEach(btn => {
+
+                            btn.classList.remove(
+                                "border-secondary",
+                                "text-primary",
+                                "font-bold"
+                            );
+
+                            btn.classList.add(
+                                "border-transparent",
+                                "text-on-surface-variant"
+                            );
+
+                        });
+
+                        button.classList.remove(
+                            "border-transparent",
+                            "text-on-surface-variant"
+                        );
+
+                        button.classList.add(
+                            "border-secondary",
+                            "text-primary",
+                            "font-bold"
+                        );
+
+                        /*
+                        |--------------------------------------------------------------------------
+                        | Filter Rows
+                        |--------------------------------------------------------------------------
+                        */
+
+                        rows.forEach(row => {
+
+                            const status =
+                                row.dataset.status;
+
+                            if (
+                                filter === "All" ||
+                                status === filter
+                            ) {
+
+                                row.style.display = "";
+
+                            } else {
+
+                                row.style.display = "none";
+
+                            }
+
+                        });
+
+                    });
+
+                });
+
+            });
+
+        </script>
+
+        <script>
+
+            document.addEventListener("DOMContentLoaded", () => {
+
+                document.querySelectorAll(".action-btn")
+                    .forEach(button => {
+
+                        button.addEventListener("click", function (e) {
+
+                            e.stopPropagation();
+
+                            document
+                                .querySelectorAll(".action-menu")
+                                .forEach(menu => {
+
+                                    if (
+                                        menu !== this.nextElementSibling
+                                    ) {
+
+                                        menu.classList.add("hidden");
+
+                                    }
+
+                                });
+
+                            this.nextElementSibling
+                                .classList.toggle("hidden");
+
+                        });
+
+                    });
+
+                document.addEventListener("click", () => {
+
+                    document
+                        .querySelectorAll(".action-menu")
+                        .forEach(menu => {
+
+                            menu.classList.add("hidden");
+
+                        });
+
+                });
+
+            });
+
+        </script>
+</body>
+
+</html>

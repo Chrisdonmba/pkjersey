@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Order Details - Jersey Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .chart-container {
+            background-image: linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.02) 5%),
+                linear-gradient(to right, transparent 95%, rgba(0, 0, 0, 0.02) 5%);
+            background-size: 40px 40px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-collapsed {
+                transform: translateX(-100%);
+            }
+
+            .main-expanded {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#c4c6cd",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#8192a7",
+                        "surface-tint": "#4f6073",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-dim": "#cbdbf5",
+                        "primary": "#041627",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#b7c8de",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed": "#ffe088",
+                        "tertiary-container": "#cca830",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#1a2b3c",
+                        "on-primary-fixed-variant": "#38485a",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#2552ca",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-primary-fixed": "#0b1d2d",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-secondary-container": "#fffbff",
+                        "surface-container-low": "#eff4ff",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed-variant": "#003baf",
+                        "surface-container-high": "#dce9ff",
+                        "outline": "#74777d",
+                        "tertiary": "#735c00",
+                        "on-background": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "primary-fixed-dim": "#b7c8de",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed": "#00164e",
+                        "inverse-surface": "#213145",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#446ce4",
+                        "background": "#f8f9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#d2e4fb",
+                        "on-tertiary-container": "#4f3e00",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-surface-variant": "#44474c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background font-body-md text-on-background">
+    <!-- Sidebar Component (Shared Component Logic) -->
+    <%- include('../snippets/adminSidebar.ejs') %>
+
+        <!-- Main Canvas -->
+        <main class="md:ml-[280px] min-h-screen">
+            <!-- Top Navigation Bar -->
+            <header
+                class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center h-16 px-margin-desktop shadow-sm">
+                <div class="flex items-center gap-4">
+                    <button class="md:hidden p-2 text-primary">
+                        <span class="material-symbols-outlined" data-icon="menu">menu</span>
+                    </button>
+                    <div class="relative hidden sm:block">
+                        <span
+                            class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
+                            data-icon="search">search</span>
+                        <input
+                            class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 w-64 focus:ring-2 focus:ring-secondary text-body-md"
+                            placeholder="Search orders, customers..." type="text" />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 mr-4 hidden lg:flex">
+                        <button class="hover:bg-surface-container rounded-full p-2 transition-all">
+                            <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                        </button>
+                        <button class="hover:bg-surface-container rounded-full p-2 transition-all">
+                            <span class="material-symbols-outlined" data-icon="history">history</span>
+                        </button>
+                        <button class="hover:bg-surface-container rounded-full p-2 transition-all">
+                            <span class="material-symbols-outlined" data-icon="help">help</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+                        <div class="text-right hidden sm:block">
+                            <p class="font-bold text-on-surface leading-none">Admin Profile</p>
+                            <p class="text-[11px] text-on-surface-variant">Jersey Club HQ</p>
+                        </div>
+                        <img class="w-10 h-10 rounded-full border-2 border-secondary object-cover"
+                            data-alt="A professional headshot of a corporate administrator for a sports retail brand, clean aesthetic, neutral lighting, against a soft-focus office background, modern business attire, high resolution photography style."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo_hxUXH-d-htSApZ95rgUV2Vy8yOhPdA3U8hW75Yo5Zug6wAt2OVK9ZZNaqvLnEStrb27R9iXhBgfnQ5m8QPQkh-bKpxpma802UKWWcN_0Buw376svPv4xp7DP1SFhzEtxfyVkyG0LNk6jq2R34xkejpOMoFOOUtUp4ackTH_gEqnZTJ--OXic3Ttl0U80cLBaLaXNZ_ns5arhJ2SR_EBBuyJBPDC65u5i48lEAeAo5Ahiut_o0CvdF9iOaIViKu2OGll6unEX2Y" />
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="p-margin-mobile md:p-margin-desktop max-w-[1400px] mx-auto flex flex-col gap-lg">
+                <!-- Breadcrumbs & Header -->
+                <section>
+                    <nav
+                        class="flex items-center gap-2 text-on-surface-variant text-[12px] mb-2 uppercase font-bold tracking-wider">
+                        <a class="hover:text-secondary" href="#">Dashboard</a>
+                        <span class="material-symbols-outlined text-[14px]"
+                            data-icon="chevron_right">chevron_right</span>
+                        <a class="hover:text-secondary" href="#">Orders</a>
+                        <span class="material-symbols-outlined text-[14px]"
+                            data-icon="chevron_right">chevron_right</span>
+                        <span class="text-on-surface">#<%= order.orderNumber %></span>
+                    </nav>
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+                        <div class="flex flex-col gap-2">
+                            <div class="flex items-center gap-4">
+                                <h2 class="font-headline-lg text-headline-lg text-primary">Order #<%= order.orderNumber
+                                        %>
+                                </h2>
+                                <span
+                                    class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-sm font-bold uppercase tracking-wider">
+
+                                    <% let badgeColor="bg-yellow-100 text-yellow-700" ;
+                                        if(order.orderStatus==="Processing" ){ badgeColor="bg-blue-100 text-blue-700" ;
+                                        } else if(order.orderStatus==="Shipped" ){
+                                        badgeColor="bg-purple-100 text-purple-700" ; } else
+                                        if(order.orderStatus==="Delivered" ){ badgeColor="bg-green-100 text-green-700" ;
+                                        } else if(order.orderStatus==="Cancelled" ){
+                                        badgeColor="bg-red-100 text-red-700" ; } %>
+
+                                        <span
+                                            class="<%= badgeColor %> px-3 py-1 rounded-full text-label-sm font-bold uppercase tracking-wider">
+
+                                            <%= order.orderStatus %>
+
+                                        </span>
+                                </span>
+                            </div>
+                            <p class="text-on-surface-variant">
+                                Placed on
+
+                                <%= new Date(order.createdAt).toLocaleString() %>
+
+                                    •
+
+                                    <span class="font-bold text-on-surface">
+
+                                        <%= order.orderItems.length %> Item(s)
+
+                                    </span>
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <!-- <button
+                            class="flex items-center gap-2 border border-primary text-primary px-4 py-2.5 rounded-lg font-bold hover:bg-primary hover:text-white transition-all active:scale-95">
+                            <span class="material-symbols-outlined text-[20px]" data-icon="print">print</span>
+                            <span>Print Invoice</span>
+                        </button> -->
+                            <button onclick="openStatusModal()"
+                                class="flex items-center gap-2 bg-secondary text-on-secondary px-6 py-2.5 rounded-lg font-bold hover:shadow-lg hover:shadow-secondary/20 transition-all active:scale-95">
+
+                                <span class="material-symbols-outlined">
+                                    edit
+                                </span>
+
+                                <span>
+                                    Update Status
+                                </span>
+
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <!-- Bento Grid Layout -->
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+                    <!-- Left Column: Order Items & Customer Info (Col Span 8) -->
+                    <div class="lg:col-span-8 flex flex-col gap-lg">
+                        <!-- Shipment Tracking -->
+                        <% const status=order.orderStatus; const step1=true; const
+                            step2=["Processing","Shipped","Delivered"].includes(status); const
+                            step3=["Shipped","Delivered"].includes(status); const step4=status==="Delivered" ; %>
+
+                            <div
+                                class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl shadow-sm">
+
+                                <h3 class="font-bold text-primary mb-lg flex items-center gap-2">
+
+                                    <span class="material-symbols-outlined text-secondary">
+
+                                        local_shipping
+
+                                    </span>
+
+                                    Shipment Tracking
+
+                                </h3>
+
+                                <div
+                                    class="flex flex-col sm:flex-row justify-between items-start sm:items-center relative">
+
+                                    <style>
+                                        .progress-0 {
+                                            width: 0%;
+                                        }
+
+                                        .progress-33 {
+                                            width: 33%;
+                                        }
+
+                                        .progress-66 {
+                                            width: 66%;
+                                        }
+
+                                        .progress-100 {
+                                            width: 100%;
+                                        }
+                                    </style>
+
+                                    <!-- Progress Line -->
+                                    <div
+                                        class="hidden sm:block absolute h-0.5 bg-outline-variant left-0 right-0 top-6 -z-0">
+                                    </div>
+
+                                    <% let progressClass="progress-0" ; switch (order.orderStatus) { case "Processing" :
+                                        progressClass="progress-33" ; break; case "Shipped" :
+                                        progressClass="progress-66" ; break; case "Delivered" :
+                                        progressClass="progress-100" ; break; } %>
+
+                                        <div
+                                            class="hidden sm:block absolute h-0.5 bg-secondary left-0 top-6 -z-0 <%= progressClass %>">
+                                        </div>
+
+                                        <!-- Order Placed -->
+
+                                        <div
+                                            class="flex sm:flex-col items-center gap-4 sm:gap-2 z-10 bg-surface-container-lowest sm:pr-4">
+
+                                            <div
+                                                class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex items-center justify-center border-4 border-surface-container-lowest">
+
+                                                <span class="material-symbols-outlined">
+
+                                                    check
+
+                                                </span>
+
+                                            </div>
+
+                                            <div class="text-center">
+
+                                                <p class="font-bold text-primary text-label-sm">
+
+                                                    Order Placed
+
+                                                </p>
+
+                                                <p class="text-[11px] text-on-surface-variant">
+
+                                                    <%= new Date(order.createdAt).toLocaleDateString() %>
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Processing -->
+
+                                        <div
+                                            class="flex sm:flex-col items-center gap-4 sm:gap-2 z-10 bg-surface-container-lowest sm:px-4 <%= step2 ? '' : 'opacity-50' %>">
+
+                                            <div
+                                                class="w-12 h-12 rounded-full <%= step2 ? 'bg-secondary text-on-secondary' : 'bg-surface-container text-on-surface-variant' %> flex items-center justify-center border-4 border-surface-container-lowest">
+
+                                                <span class="material-symbols-outlined">
+
+                                                    sync
+
+                                                </span>
+
+                                            </div>
+
+                                            <div class="text-center">
+
+                                                <p class="font-bold text-primary text-label-sm">
+
+                                                    Processing
+
+                                                </p>
+
+                                                <p class="text-[11px] text-on-surface-variant">
+
+                                                    <%= step2 ? 'Completed' : 'Pending' %>
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Shipped -->
+
+                                        <div
+                                            class="flex sm:flex-col items-center gap-4 sm:gap-2 z-10 bg-surface-container-lowest sm:px-4 <%= step3 ? '' : 'opacity-50' %>">
+
+                                            <div
+                                                class="w-12 h-12 rounded-full <%= step3 ? 'bg-secondary text-on-secondary' : 'bg-surface-container text-on-surface-variant' %> flex items-center justify-center border-4 border-surface-container-lowest">
+
+                                                <span class="material-symbols-outlined">
+
+                                                    local_shipping
+
+                                                </span>
+
+                                            </div>
+
+                                            <div class="text-center">
+
+                                                <p class="font-bold text-primary text-label-sm">
+
+                                                    Shipped
+
+                                                </p>
+
+                                                <p class="text-[11px] text-on-surface-variant">
+
+                                                    <%= step3 ? 'Completed' : 'Pending' %>
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                        <!-- Delivered -->
+
+                                        <div
+                                            class="flex sm:flex-col items-center gap-4 sm:gap-2 z-10 bg-surface-container-lowest sm:pl-4 <%= step4 ? '' : 'opacity-50' %>">
+
+                                            <div
+                                                class="w-12 h-12 rounded-full <%= step4 ? 'bg-secondary text-on-secondary' : 'bg-surface-container text-on-surface-variant' %> flex items-center justify-center border-4 border-surface-container-lowest">
+
+                                                <span class="material-symbols-outlined">
+
+                                                    inventory_2
+
+                                                </span>
+
+                                            </div>
+
+                                            <div class="text-center">
+
+                                                <p class="font-bold text-primary text-label-sm">
+
+                                                    Delivered
+
+                                                </p>
+
+                                                <p class="text-[11px] text-on-surface-variant">
+
+                                                    <%= step4 ? 'Completed' : 'Pending' %>
+
+                                                </p>
+
+                                            </div>
+
+                                        </div>
+
+                                </div>
+
+                            </div>
+                            <!-- Order Items Table -->
+                            <div
+                                class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+                                <div
+                                    class="p-lg border-b border-outline-variant flex justify-between items-center bg-white">
+                                    <h3 class="font-bold text-primary">Order Items</h3>
+                                    <button class="text-secondary font-bold text-label-sm hover:underline">Edit
+                                        Items</button>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-left">
+                                        <thead
+                                            class="bg-surface-container-low text-label-sm text-on-surface-variant uppercase tracking-wider">
+                                            <tr>
+                                                <th class="px-lg py-3">Product</th>
+                                                <th class="px-lg py-3">Price</th>
+                                                <th class="px-lg py-3">Qty</th>
+                                                <th class="px-lg py-3 text-right">Total</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-outline-variant/50">
+
+                                            <% order.orderItems.forEach(item=> { %>
+
+                                                <tr class="hover:bg-surface-container-lowest/50 transition-colors">
+
+                                                    <td class="px-lg py-md">
+
+                                                        <div class="flex items-center gap-4">
+
+                                                            <div class="relative">
+
+                                                                <img class="w-14 h-14 rounded-lg bg-surface-container object-cover border border-outline-variant"
+                                                                    src="<%= item.jersey && item.jersey.images && item.jersey.images.length ? item.jersey.images[0] : '/assets/img/no-image.jpg' %>"
+                                                                    alt="<%= item.jerseyName %>">
+
+                                                            </div>
+
+                                                            <div>
+
+                                                                <p class="font-bold text-primary">
+
+                                                                    <%= item.jerseyName %> (<%= item.size %>)
+
+                                                                </p>
+
+                                                                <p class="text-on-surface-variant text-label-sm">
+
+                                                                    Order No:
+                                                                    <%= order.orderNumber %>
+
+                                                                </p>
+
+                                                            </div>
+
+                                                        </div>
+
+                                                    </td>
+
+                                                    <td class="px-lg py-md font-medium">
+
+                                                        ₦<%= item.price.toLocaleString() %>
+
+                                                    </td>
+
+                                                    <td class="px-lg py-md">
+
+                                                        <%= item.quantity %>
+
+                                                    </td>
+
+                                                    <td class="px-lg py-md text-right font-bold">
+
+                                                        ₦<%= (item.price * item.quantity).toLocaleString() %>
+
+                                                    </td>
+
+                                                </tr>
+
+                                                <% }) %>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                    </div>
+
+                    <!-- Right Column: Summary & Customer (Col Span 4) -->
+                    <div class="lg:col-span-4 flex flex-col gap-lg">
+                        <!-- Customer Information Card -->
+                        <div
+                            class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+
+                            <div class="p-lg border-b border-outline-variant bg-primary text-on-primary">
+
+                                <h3 class="font-bold flex items-center gap-2 uppercase tracking-widest text-[12px]">
+
+                                    <span class="material-symbols-outlined text-tertiary-fixed">
+                                        person
+                                    </span>
+
+                                    Customer Details
+
+                                </h3>
+
+                            </div>
+
+                            <div class="p-lg flex flex-col gap-md">
+
+                                <div class="flex items-center gap-4">
+
+                                    <div
+                                        class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-headline-md">
+
+                                        <%= order.customerName .split(" ")
+                    .map(name => name[0])
+                    .join("")
+                    .substring(0,2)
+                    .toUpperCase() %>
+
+            </div>
+
+            <div>
+
+                <p class=" font-bold text-headline-md text-primary leading-tight">
+
+                                            <%= order.customerName %>
+
+                                                </p>
+
+                                                <p class="text-secondary text-body-md">
+
+                                                    <%= order.email || "No Email Provided" %>
+
+                                                </p>
+
+                                    </div>
+
+                                </div>
+
+                                <hr class="border-outline-variant/50" />
+
+                                <div>
+
+                                    <p
+                                        class="text-label-sm text-on-surface-variant uppercase tracking-wider font-bold mb-1">
+
+                                        Shipping Address
+
+                                    </p>
+
+                                    <p class="text-on-surface leading-snug">
+
+                                        <%= order.address %><br>
+
+                                            <%= order.city || "" %>
+
+                                                <% if(order.city && order.state){ %>, <% } %>
+
+                                                        <%= order.state || "" %>
+
+                                    </p>
+
+                                </div>
+
+                                <div>
+
+                                    <p
+                                        class="text-label-sm text-on-surface-variant uppercase tracking-wider font-bold mb-1">
+
+                                        Phone Number
+
+                                    </p>
+
+                                    <p class="text-on-surface">
+
+                                        <%= order.phone %>
+
+                                    </p>
+
+                                </div>
+
+                                <div class="bg-surface-container-low p-3 rounded-lg flex items-center justify-between">
+
+                                    <div>
+
+                                        <p class="text-[10px] text-on-surface-variant uppercase font-bold">
+
+                                            Order Number
+
+                                        </p>
+
+                                        <p class="font-bold text-primary">
+
+                                            <%= order.orderNumber %>
+
+                                        </p>
+
+                                    </div>
+
+                                    <div class="text-right">
+
+                                        <p class="text-[10px] text-on-surface-variant uppercase font-bold">
+
+                                            Total Amount
+
+                                        </p>
+
+                                        <p class="font-bold text-secondary">
+
+                                            ₦<%= order.totalAmount.toLocaleString() %>
+
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Payment Summary Card -->
+                        <div
+                            class="bg-white border-2 border-outline-variant rounded-xl shadow-md overflow-hidden relative">
+
+                            <div class="absolute top-0 left-0 right-0 h-1 bg-tertiary"></div>
+
+                            <div class="p-lg">
+
+    <h3 class="font-bold text-primary mb-lg flex items-center justify-between">
+
+        Payment Summary
+
+        <span class="material-symbols-outlined text-secondary">
+
+            payments
+
+        </span>
+
+    </h3>
+
+    <div class="space-y-4">
+
+        <div class="flex justify-between items-center text-body-md">
+
+            <span class="text-on-surface-variant">
+
+                Payment Method
+
+            </span>
+
+            <span class="font-medium text-primary">
+
+                <%= order.paymentMethod %>
+
+            </span>
+
+        </div>
+
+        <div class="flex justify-between items-center text-body-md">
+
+            <span class="text-on-surface-variant">
+
+                Payment Reference
+
+            </span>
+
+            <span class="font-medium text-primary">
+
+                <%= order.paymentReference || "N/A" %>
+
+            </span>
+
+        </div>
+
+        <div class="flex justify-between items-center text-body-md">
+
+            <span class="text-on-surface-variant">
+
+                Payment Status
+
+            </span>
+
+            <span class="px-3 py-1 rounded-full text-xs font-bold
+                <%= order.paymentStatus === 'Paid'
+                    ? 'bg-green-100 text-green-700'
+                    : order.paymentStatus === 'Pending'
+                    ? 'bg-yellow-100 text-yellow-700'
+                    : order.paymentStatus === 'Failed'
+                    ? 'bg-red-100 text-red-700'
+                    : 'bg-gray-100 text-gray-700' %>">
+
+                <%= order.paymentStatus %>
+
+            </span>
+
+        </div>
+
+        <div class="pt-4 border-t-2 border-dashed border-outline-variant">
+
+            <div class="flex justify-between items-center">
+
+                <span class="font-extrabold text-headline-md text-primary">
+
+                    Total Paid
+
+                </span>
+
+                <span class="font-extrabold text-headline-md text-secondary metric-mono">
+
+                    ₦<%= order.totalAmount.toLocaleString() %>
+
+                </span>
+
+            </div>
+
+            <div class="mt-2 flex items-center gap-2 text-label-sm px-3 py-1.5 rounded-md font-bold
+                <%= order.paymentStatus === 'Paid'
+                    ? 'bg-green-100 text-green-700'
+                    : 'bg-yellow-100 text-yellow-700' %>">
+
+                <span class="material-symbols-outlined text-[16px]">
+
+                    <%= order.paymentStatus === 'Paid' ? 'verified' : 'schedule' %>
+
+                </span>
+
+                <%= order.paymentStatus === 'Paid'
+                    ? 'Payment Verified'
+                    : 'Awaiting Payment Confirmation' %>
+
+            </div>
+
+            <% if(order.paymentStatus !== "Paid"){ %>
+
+                <div class="mt-4">
+
+                    <a href="/admin/orders/payment-confirm/<%= order._id %>"
+                        onclick="return confirm('Are you sure you want to confirm this payment?')"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-600 text-white hover:bg-green-700 transition-all">
+
+                        <span class="material-symbols-outlined">
+
+                            verified
+
+                        </span>
+
+                        Confirm Payment
+
+                    </a>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</div>
+
+                            <div class="bg-surface-container p-lg flex flex-col gap-2">
+
+
+                                <p class="text-[11px] text-center text-on-surface-variant">
+
+                                    Order Date:
+                                    <%= new Date(order.createdAt).toLocaleString() %>
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Internal Notes -->
+                        <div class="bg-surface-container-low p-lg rounded-xl border border-outline-variant/50">
+
+    <h4 class="font-bold text-primary mb-4 flex items-center gap-2">
+
+        <span class="material-symbols-outlined text-primary text-[20px]">
+
+            image
+
+        </span>
+
+        Payment Proof
+
+    </h4>
+
+    <% if(order.paymentProof){ %>
+
+        <div class="rounded-lg overflow-hidden border border-outline-variant bg-white">
+
+            <img
+                src="<%= order.paymentProof %>"
+                alt="Payment Proof"
+                class="w-full max-h-[500px] object-contain cursor-pointer"
+                onclick="window.open('<%= order.paymentProof %>', '_blank')">
+
+        </div>
+
+        <p class="mt-3 text-label-sm text-on-surface-variant">
+
+            Click the image to view it in full size.
+
+        </p>
+
+    <% } else { %>
+
+        <div class="text-center py-10 text-on-surface-variant">
+
+            <span class="material-symbols-outlined text-5xl mb-2">
+
+                image_not_supported
+
+            </span>
+
+            <p>
+
+                No payment proof uploaded.
+
+            </p>
+
+        </div>
+
+    <% } %>
+
+</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <!-- Mobile Nav Bar (Shared Component Logic) -->
+        <nav
+            class="md:hidden fixed bottom-0 left-0 right-0 bg-primary border-t border-primary-container flex justify-around items-center p-4 z-50">
+            <a class="flex flex-col items-center text-on-primary-container/70" href="#">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="text-[10px] font-bold uppercase mt-1">Dash</span>
+            </a>
+            <a class="flex flex-col items-center text-on-primary-container/70" href="#">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="text-[10px] font-bold uppercase mt-1">Stock</span>
+            </a>
+            <a class="flex flex-col items-center text-on-secondary bg-secondary-container p-2 rounded-xl" href="#">
+                <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+                <span class="text-[10px] font-bold uppercase mt-1">Orders</span>
+            </a>
+            <a class="flex flex-col items-center text-on-primary-container/70" href="#">
+                <span class="material-symbols-outlined" data-icon="group">group</span>
+                <span class="text-[10px] font-bold uppercase mt-1">Users</span>
+            </a>
+        </nav>
+        <!-- Status Modal -->
+        <div id="statusModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-[9999]">
+
+            <div class="bg-white rounded-xl shadow-xl w-full max-w-md">
+
+                <div class="flex justify-between items-center border-b p-5">
+
+                    <h2 class="text-xl font-bold">
+
+                        Update Order Status
+
+                    </h2>
+
+                    <button onclick="closeStatusModal()" class="text-2xl hover:text-red-500">
+
+                        &times;
+
+                    </button>
+
+                </div>
+
+                <form id="statusForm" action="/admin/orders/<%= order._id %>/status" method="POST">
+
+                    <div class="p-5">
+
+                        <label class="block mb-2 font-semibold">
+
+                            Shipment Status
+
+                        </label>
+
+                        <select id="orderStatus" name="orderStatus"
+                            class="w-full border rounded-lg p-3 focus:ring-2 focus:ring-secondary">
+
+                            <option value="Pending" <%=order.orderStatus==="Pending" ? "selected" :"" %>>
+                                Pending
+                            </option>
+
+                            <option value="Processing" <%=order.orderStatus==="Processing" ? "selected" :"" %>>
+                                Processing
+                            </option>
+
+                            <option value="Shipped" <%=order.orderStatus==="Shipped" ? "selected" :"" %>>
+                                Shipped
+                            </option>
+
+                            <option value="Delivered" <%=order.orderStatus==="Delivered" ? "selected" : "" %>>
+                                Delivered
+                            </option>
+
+                            <option value="Cancelled" <%=order.orderStatus==="Cancelled" ? "selected" : "" %>>
+                                Cancelled
+                            </option>
+
+                        </select>
+
+                        <p id="statusError" class="text-red-500 text-sm mt-2 hidden">
+                        </p>
+
+                    </div>
+
+                    <div class="border-t p-5 flex justify-end gap-3">
+
+                        <button type="button" onclick="closeStatusModal()" class="px-5 py-2 rounded-lg border">
+
+                            Cancel
+
+                        </button>
+
+                        <button id="saveStatusBtn" type="submit"
+                            class="px-5 py-2 rounded-lg bg-secondary text-white flex items-center gap-2">
+
+                            <span id="saveText">
+
+                                Save Changes
+
+                            </span>
+
+                            <svg id="saveLoader" class="hidden animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg"
+                                fill="none" viewBox="0 0 24 24">
+
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
+                                    stroke-width="4">
+                                </circle>
+
+                                <path class="opacity-75" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8v4l3-3-3-3v4A10 10 0 002 12h2z">
+                                </path>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+        <script>
+            // Simple interactive handling for status updates
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    this.classList.add('scale-95');
+                    setTimeout(() => this.classList.remove('scale-95'), 150);
+                });
+            });
+
+            // Sticky header transition effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 20) {
+                    header.classList.add('shadow-md', 'border-secondary/20');
+                } else {
+                    header.classList.remove('shadow-md', 'border-secondary/20');
+                }
+            });
+
+
+            function openStatusModal() {
+
+                const modal = document.getElementById("statusModal");
+
+                modal.classList.remove("hidden");
+
+                modal.classList.add("flex");
+
+            }
+
+            function closeStatusModal() {
+
+                const modal = document.getElementById("statusModal");
+
+                modal.classList.remove("flex");
+
+                modal.classList.add("hidden");
+
+            }
+
+            window.addEventListener("click", function (e) {
+
+                const modal = document.getElementById("statusModal");
+
+                if (e.target === modal) {
+
+                    closeStatusModal();
+
+                }
+
+            });
+        </script>
+
+        <script>
+            function toggleSidebar() {
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.getElementById('sidebar-overlay');
+                sidebar.classList.toggle('sidebar-collapsed');
+                sidebar.classList.toggle('translate-x-0');
+                overlay.classList.toggle('hidden');
+            }
+
+            // Micro-interactions and effects
+            document.querySelectorAll('.group').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-2px)';
+                    card.style.transition = 'transform 0.2s ease-out';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0px)';
+                });
+            });
+
+            // Search bar focus effect
+            const searchInput = document.querySelector('input[type="text"]');
+            if (searchInput) {
+                searchInput.addEventListener('focus', () => {
+                    searchInput.parentElement.classList.add('ring-2', 'ring-secondary');
+                });
+                searchInput.addEventListener('blur', () => {
+                    searchInput.parentElement.classList.remove('ring-2', 'ring-secondary');
+                });
+            }
+        </script>
+
+
+        <script>
+
+            const form = document.getElementById("statusForm");
+
+            const status = document.getElementById("orderStatus");
+
+            const error = document.getElementById("statusError");
+
+            const btn = document.getElementById("saveStatusBtn");
+
+            const loader = document.getElementById("saveLoader");
+
+            const text = document.getElementById("saveText");
+
+            const currentStatus = "<%= order.orderStatus %>";
+
+            form.addEventListener("submit", function (e) {
+
+                error.classList.add("hidden");
+                error.innerText = "";
+
+                /*
+                |--------------------------------------------------------------------------
+                | Must Select Status
+                |--------------------------------------------------------------------------
+                */
+
+                if (status.value.trim() === "") {
+
+                    e.preventDefault();
+
+                    error.innerText = "Please select a shipment status.";
+
+                    error.classList.remove("hidden");
+
+                    return;
+
+                }
+
+                /*
+                |--------------------------------------------------------------------------
+                | Prevent Saving Same Status
+                |--------------------------------------------------------------------------
+                */
+
+                if (status.value === currentStatus) {
+
+                    e.preventDefault();
+
+                    error.innerText = "The order is already in this status.";
+
+                    error.classList.remove("hidden");
+
+                    return;
+
+                }
+
+                /*
+                |--------------------------------------------------------------------------
+                | Loading State
+                |--------------------------------------------------------------------------
+                */
+
+                btn.disabled = true;
+
+                loader.classList.remove("hidden");
+
+                text.innerText = "Saving...";
+
+            });
+
+        </script>
+        
+</body>
+
+</html>

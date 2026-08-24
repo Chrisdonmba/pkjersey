@@ -1,0 +1,55 @@
+<aside
+        class="fixed left-0 top-0 h-full w-[280px] bg-primary flex flex-col p-lg gap-sm border-r border-outline-variant shadow-md z-[60] transition-transform duration-300 sidebar-collapsed lg:translate-x-0"
+        id="sidebar">
+        <div class="mb-xl px-2 flex justify-between items-center">
+            <div>
+                <h1 class="font-headline-md text-headline-md font-bold text-on-primary">JERSEY ADMIN</h1>
+                <p class="text-on-primary-container text-[10px] tracking-widest uppercase opacity-70">Elite Retail
+                    Management</p>
+            </div>
+            <button class="lg:hidden text-on-primary" onclick="toggleSidebar()">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-2 flex-grow">
+            <a class="flex items-center gap-3 px-4 py-3 bg-secondary text-on-secondary rounded-lg font-bold scale-95 transition-transform duration-150"
+                href="/admin/home">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="font-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors"
+                href="/admin/stock">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-body-md">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors"
+                href="/admin/orders">
+                <span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+                <span class="font-body-md">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors"
+                href="/admin/add-bank">
+                <span class="material-symbols-outlined" data-icon="group">group</span>
+                <span class="font-body-md">Add Payment Method</span>
+            </a>
+            <div class="mt-xl pt-lg border-t border-on-primary-container/20">
+                <a class="w-full py-3 px-4 bg-tertiary-container text-on-tertiary-container rounded-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+                    href="/admin/new-order">
+                    <span class="material-symbols-outlined" data-icon="add">add</span>
+                    New Order
+                </a>
+            </div>
+        </nav>
+        <div class="mt-auto flex flex-col gap-2">
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                <span class="font-body-md">Settings</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors"
+                href="#">
+                <span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                <span class="font-body-md">Support</span>
+            </a>
+        </div>
+    </aside>

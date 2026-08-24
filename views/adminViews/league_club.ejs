@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>League &amp; Club Management - Jersey Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#eaf1ff",
+                        "secondary-container": "#446ce4",
+                        "on-primary-fixed-variant": "#38485a",
+                        "surface-tint": "#4f6073",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-background": "#0b1c30",
+                        "outline-variant": "#c4c6cd",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#cca830",
+                        "on-primary-fixed": "#0b1d2d",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "inverse-surface": "#213145",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "outline": "#74777d",
+                        "on-secondary-fixed": "#00164e",
+                        "on-surface-variant": "#44474c",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-dim": "#cbdbf5",
+                        "primary-fixed": "#d2e4fb",
+                        "on-primary": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "error": "#ba1a1a",
+                        "secondary": "#2552ca",
+                        "tertiary": "#735c00",
+                        "inverse-primary": "#b7c8de",
+                        "primary": "#041627",
+                        "tertiary-fixed": "#ffe088",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed-dim": "#b7c8de",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#1a2b3c",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-surface": "#0b1c30",
+                        "on-tertiary-container": "#4f3e00",
+                        "on-secondary-fixed-variant": "#003baf",
+                        "on-error-container": "#93000a",
+                        "background": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#8192a7",
+                        "tertiary-fixed-dim": "#e9c349",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "margin-desktop": "32px",
+                        "sm": "8px",
+                        "margin-mobile": "16px",
+                        "gutter": "20px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .active-nav-link {
+            transition: transform 0.15s ease-in-out;
+        }
+
+        .active-nav-link:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md">
+    <!-- Side Navigation Bar -->
+    <aside
+        class="fixed left-0 top-0 h-full w-[280px] bg-primary flex flex-col p-lg gap-sm border-r border-outline-variant shadow-md z-50 hidden md:flex">
+        <div class="mb-lg">
+            <h1 class="font-headline-md text-headline-md font-bold text-on-primary">JERSEY ADMIN</h1>
+            <p class="text-on-primary-container text-label-sm">Elite Retail Management</p>
+        </div>
+        <nav class="flex flex-col gap-sm flex-1">
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors group"
+                href="/admin/home">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="font-body-md">Dashboard</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 bg-secondary text-on-secondary rounded-lg font-bold shadow-sm active-nav-link"
+                href="/admin/stock">
+                <span class="material-symbols-outlined">inventory_2</span>
+                <span class="font-body-md">Inventory</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors group"
+                href="/admin/orders">
+                <span class="material-symbols-outlined">shopping_cart</span>
+                <span class="font-body-md">Orders</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors group"
+                href="/admin/add-bank">
+                <span class="material-symbols-outlined">group</span>
+                <span class="font-body-md">Add Payment Method</span>
+            </a>
+            <button
+                class="mt-lg w-full py-3 px-4 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg font-bold flex items-center justify-center gap-2 hover:bg-tertiary-fixed-dim transition-colors">
+                <span class="material-symbols-outlined">add_circle</span>
+                New Order
+            </button>
+        </nav>
+        <div class="mt-auto pt-lg border-t border-on-primary-container/20 flex flex-col gap-sm">
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors"
+                href="/admin/settings">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="font-body-md">Settings</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 text-on-primary-container hover:bg-surface-variant/10 rounded-lg transition-colors"
+                href="/admin/support">
+                <span class="material-symbols-outlined">help_outline</span>
+                <span class="font-body-md">Support</span>
+            </a>
+        </div>
+    </aside>
+    <!-- Main Content Wrapper -->
+    <main class="md:ml-[280px] min-h-screen flex flex-col">
+        <!-- Top Navigation Bar -->
+        <header
+            class="sticky top-0 z-40 w-full h-16 bg-surface-container-lowest border-b border-outline-variant px-margin-desktop flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-md flex-1">
+                <div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-secondary rounded-full">
+                    <span
+                        class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline">search</span>
+                    <input
+                        class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-body-md focus:ring-0"
+                        placeholder="Search resources..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-lg">
+                <div class="flex items-center gap-md">
+                    <button class="hover:bg-surface-container rounded-full p-2 transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="hover:bg-surface-container rounded-full p-2 transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined">history</span>
+                    </button>
+                    <button class="hover:bg-surface-container rounded-full p-2 transition-all text-on-surface-variant">
+                        <span class="material-symbols-outlined">help</span>
+                    </button>
+                </div>
+                <div class="h-8 w-px bg-outline-variant mx-2"></div>
+                <div class="flex items-center gap-sm">
+                    <img alt="Administrator Profile"
+                        class="w-10 h-10 rounded-full border-2 border-secondary object-cover"
+                        data-alt="A professional headshot of a confident male executive in a sleek modern office environment. He is wearing a sharp tailored suit, representing a high-level administrator. The lighting is bright and clean, emphasizing a corporate and authoritative atmosphere with soft blue and white background tones."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl5bvWTFYImMDardfzi-MCFHWtCsneeGX3Lho02s0mc_hsl8FjWf64koWZT4z1SLtlpvrsqQDffifgxmczzb3-3FYYYJyV61Uy-1wDGNa0sPCIsh7NGKPEeCi8Pg2c_20hadS3JZi0JOIX9BKNvjPDY5mrTTtkEUa_CCJIPVzgn-BlAOMtEBwT32pNW5XUEZMdd12ndUXMvdkBPDXXQiyCxQEAT7M-Zs6Sj0vkogldAJnFGkbIXprOgwsr8T5v-MclMCLh618i8p0" />
+                </div>
+            </div>
+        </header>
+
+
+
+        <!-- Page Content -->
+        <div class="p-margin-desktop space-y-xl max-w-7xl mx-auto w-full">
+            <header class="flex flex-col gap-xs">
+                <h2 class="font-headline-lg text-headline-lg text-primary">League &amp; Club Management</h2>
+                <p class="text-on-surface-variant font-body-lg">Organize your athletic infrastructure by registering new
+                    federations and local teams.</p>
+            </header>
+
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-lg items-start">
+                <!-- Register New League Section -->
+                <section
+                    class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-md overflow-hidden flex flex-col group hover:shadow-lg transition-all duration-300">
+                    <div class="h-1 bg-tertiary-container"></div>
+                    <div class="p-lg">
+                        <div class="flex items-center gap-md mb-lg">
+                            <div class="p-3 bg-tertiary/10 rounded-lg text-tertiary">
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">shield</span>
+                            </div>
+                            <h3 class="font-headline-md text-headline-md text-primary">Register New League</h3>
+                        </div>
+                        <form id="leagueForm" class="space-y-lg">
+                            <div class="space-y-xs">
+                                <label class="text-label-sm text-on-surface-variant block">LEAGUE NAME</label>
+                                <input id="leagueName"
+                                    class="w-full border-outline-variant rounded-lg p-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
+                                    placeholder="e.g. Premier Elite Division" type="text" />
+                            </div>
+
+                            <!-- <div class="space-y-xs">
+                                <label class="text-label-sm text-on-surface-variant block">
+                                    REGION / COUNTRY
+                                </label>
+
+                                <select id="country"
+                                    class="w-full border-outline-variant rounded-lg p-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all">
+
+                                    <option value="">Select Country</option>
+
+                                </select>
+                            </div> -->
+
+                            <div class="space-y-xs">
+                                <label class="text-label-sm text-on-surface-variant block">
+                                    LOGO / CREST UPLOAD
+                                </label>
+
+                                <!-- Hidden File Input -->
+                                <input type="file" id="leagueLogo" accept=".png,.jpg,.jpeg,.svg" class="hidden">
+
+                                <!-- Clickable Upload Box -->
+                                <label for="leagueLogo" id="uploadBox"
+                                    class="border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center gap-sm bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+
+                                    <span class="material-symbols-outlined text-outline">
+                                        cloud_upload
+                                    </span>
+
+                                    <span class="text-body-md text-on-surface-variant">
+                                        Click to upload or drag & drop
+                                    </span>
+
+                                    <span class="text-label-sm text-outline">
+                                        SVG, PNG, JPG (max. 800x800px)
+                                    </span>
+
+                                    <!-- Selected File Name -->
+                                    <span id="fileName" class="text-sm text-green-600 font-medium hidden">
+                                    </span>
+
+                                </label>
+                            </div>
+
+                            <script>
+                                const leagueLogo = document.getElementById("leagueLogo");
+                                const fileName = document.getElementById("fileName");
+
+                                leagueLogo.addEventListener("change", function () {
+
+                                    if (this.files.length > 0) {
+
+                                        fileName.textContent =
+                                            this.files[0].name;
+
+                                        fileName.classList.remove("hidden");
+                                    }
+
+                                });
+                            </script>
+
+                            <div id="formMessage" class="hidden px-4 py-3 rounded text-sm"></div>
+                            <div id="formError"
+                                class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                            </div>
+                            <div class="flex items-center justify-end gap-md pt-md border-t border-outline-variant">
+                                <!-- <button
+                                    class="px-lg py-2 rounded-lg border border-primary text-primary font-bold hover:bg-primary/5 transition-all"
+                                    type="button">Cancel</button> -->
+                                <button id="submitBtn"
+                                    class="px-xl py-2 rounded-lg bg-secondary text-on-secondary font-bold hover:opacity-90 shadow-sm transition-all active:scale-95"
+                                    type="submit">
+                                    Save League
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </section>
+
+
+
+                <!-- Register New Club Section -->
+                <section
+                    class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-md overflow-hidden flex flex-col group hover:shadow-lg transition-all duration-300">
+                    <div class="h-1 bg-secondary"></div>
+                    <div class="p-lg">
+                        <div class="flex items-center gap-md mb-lg">
+                            <div class="p-3 bg-secondary/10 rounded-lg text-secondary">
+                                <span class="material-symbols-outlined"
+                                    style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+                            </div>
+                            <h3 class="font-headline-md text-headline-md text-primary">Register New Club</h3>
+                        </div>
+                        <form id="clubForm" class="space-y-lg">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                                <div class="space-y-xs">
+                                    <label class="text-label-sm text-on-surface-variant block">CLUB NAME</label>
+                                    <input id="clubName"
+                                        class="w-full border-outline-variant rounded-lg p-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
+                                        placeholder="e.g. Manchester Athletic" type="text" />
+                                </div>
+
+                                <div class="space-y-xs">
+                                    <label class="text-label-sm text-on-surface-variant block">LEAGUE SELECTION</label>
+                                    <select id="league"
+                                        class="w-full border-outline-variant rounded-lg p-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all">
+
+                                        <option value="">Select League</option>
+
+                                        <% if (leagues && leagues.length> 0) { %>
+                                            <% leagues.forEach(league=> { %>
+                                                <option value="<%= league._id %>">
+                                                    <%= league.name %> - <%= league.country %>
+                                                </option>
+                                                <% }) %>
+                                                    <% } %>
+
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                                <!-- <div class="space-y-xs">
+                                    <label class="text-label-sm text-on-surface-variant block">PRIMARY COLORS</label>
+                                    <div class="flex items-center gap-sm">
+                                        <div
+                                            class="w-12 h-12 rounded-lg border border-outline-variant bg-[#1a2b3c] cursor-pointer shadow-sm">
+                                        </div>
+                                        <div
+                                            class="w-12 h-12 rounded-lg border border-outline-variant bg-[#cca830] cursor-pointer shadow-sm">
+                                        </div>
+                                        <button
+                                            class="w-12 h-12 rounded-lg border-2 border-dashed border-outline-variant flex items-center justify-center text-outline hover:text-primary hover:border-primary transition-all">
+                                            <span class="material-symbols-outlined">add</span>
+                                        </button>
+                                    </div>
+                                </div> -->
+                                <!-- <div class="space-y-xs">
+                                    <label class="text-label-sm text-on-surface-variant block">HOME STADIUM</label>
+                                    <input id="stadium"
+                                        class="w-full border-outline-variant rounded-lg p-3 text-body-md focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
+                                        placeholder="e.g. Victoria Arena" type="text" />
+                                </div> -->
+                            </div>
+                            <div class="space-y-xs">
+                                <input type="file" id="clubLogo" accept=".png,.jpg,.jpeg,.svg" class="hidden">
+
+                                <label for="clubLogo" id="uploadBox"
+                                    class="border-2 border-dashed border-outline-variant rounded-lg p-lg flex flex-col items-center justify-center gap-sm bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer">
+
+                                    <span class="material-symbols-outlined text-outline">
+                                        add_photo_alternate
+                                    </span>
+
+                                    <span class="text-body-md text-on-surface-variant">
+                                        Click to upload official club badge
+                                    </span>
+
+                                    <span class="text-label-sm text-outline">
+                                        High-res PNG with transparency preferred
+                                    </span>
+
+                                    <span id="fileNames" class="hidden text-green-600 text-sm">
+                                    </span>
+
+                                </label>
+                            </div>
+
+                            <div id="clubFormMessage" class="hidden"></div>
+
+                            <div class="flex items-center justify-end gap-md pt-md border-t border-outline-variant">
+
+                                <button id="submitBtn"
+                                    class="px-xl py-2 rounded-lg bg-secondary text-on-secondary font-bold hover:opacity-90 shadow-sm transition-all active:scale-95"
+                                    type="submit">
+                                    Save Club
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Dashboard Preview Area (Asymmetric Layout) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+                <div
+                    class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm">
+                    <div class="flex items-center justify-between mb-lg">
+                        <h4 class="font-headline-md text-headline-md text-primary">Recent Registrations</h4>
+                        <button class="text-secondary font-bold text-label-sm hover:underline">VIEW ALL</button>
+                    </div>
+                    <div class="space-y-sm">
+                        <!-- Table Replacement for "Bento" feel -->
+                        <div
+                            class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border-l-4 border-tertiary">
+                            <div class="flex items-center gap-md">
+                                <div
+                                    class="w-10 h-10 rounded bg-white flex items-center justify-center text-tertiary shadow-sm">
+                                    <span class="material-symbols-outlined">emoji_events</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-primary">Global Super Cup</p>
+                                    <p class="text-label-sm text-on-surface-variant">International League • 12 Clubs</p>
+                                </div>
+                            </div>
+                            <span
+                                class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-1 rounded-full font-extrabold uppercase">Active</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between p-md bg-surface-container-low rounded-lg border-l-4 border-secondary">
+                            <div class="flex items-center gap-md">
+                                <div
+                                    class="w-10 h-10 rounded bg-white flex items-center justify-center text-secondary shadow-sm">
+                                    <span class="material-symbols-outlined">sports_handball</span>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-primary">North London United</p>
+                                    <p class="text-label-sm text-on-surface-variant">Club • Premier Division</p>
+                                </div>
+                            </div>
+                            <span
+                                class="bg-amber-100 text-amber-800 text-[10px] px-2 py-1 rounded-full font-extrabold uppercase">Pending</span>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-primary text-on-primary rounded-xl p-lg flex flex-col justify-between relative overflow-hidden shadow-xl">
+                    <div class="relative z-10">
+                        <span class="text-tertiary-fixed font-bold text-label-sm mb-xs block">PRO TIP</span>
+                        <h4 class="font-headline-md text-headline-md mb-md">Streamline your merch flow.</h4>
+                        <p class="text-body-md text-on-primary-container opacity-90">Registering a club automatically
+                            generates placeholder inventory items for jerseys, training gear, and fan accessories.</p>
+                    </div>
+                    <div class="mt-lg relative z-10">
+                        <button
+                            class="w-full py-3 bg-tertiary text-on-tertiary rounded-lg font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+                            Learn More
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-secondary opacity-20 rounded-full blur-3xl">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <footer class="mt-auto py-lg px-margin-desktop border-t border-outline-variant bg-surface-container-lowest">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-md">
+                <p class="text-label-sm text-on-surface-variant">© 2024 Jersey Admin Management System. All Rights
+                    Reserved.</p>
+                <div class="flex gap-lg">
+                    <a class="text-label-sm text-on-surface-variant hover:text-secondary" href="#">Privacy Policy</a>
+                    <a class="text-label-sm text-on-surface-variant hover:text-secondary" href="#">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </main>
+    <!-- Mobile Navigation Bar -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 w-full bg-primary border-t border-on-primary-container/20 flex justify-around items-center py-3 z-50 shadow-lg">
+        <a class="flex flex-col items-center gap-1 text-on-primary-container" href="/admin/home">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-[10px]">Dashboard</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-on-secondary" href="/admin/stock">
+            <div class="p-2 bg-secondary rounded-full">
+                <span class="material-symbols-outlined">inventory_2</span>
+            </div>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-on-primary-container" href="/admin/orders">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span class="text-[10px]">Orders</span>
+        </a>
+        <a class="flex flex-col items-center gap-1 text-on-primary-container" href="/admin/settings">
+            <span class="text-[10px]">Settings</span>
+        </a>
+    </nav>
+    <!-- <script>
+        // Simple micro-interaction for color pickers or form resets if needed
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Form data captured. In a production environment, this would be sent to your API.');
+            });
+        });
+    </script> -->
+
+    <script>
+        const countries = [
+            "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua and Barbuda", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan",
+            "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bhutan", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Brunei", "Bulgaria", "Burkina Faso", "Burundi",
+
+            "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czech Republic",
+
+            "Democratic Republic of the Congo", "Denmark", "Djibouti", "Dominica", "Dominican Republic",
+
+            "Ecuador", "Egypt", "El Salvador", "Equatorial Guinea", "Eritrea", "Estonia", "Eswatini", "Ethiopia",
+
+            "Fiji", "Finland", "France",
+
+            "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Grenada", "Guatemala", "Guinea", "Guinea-Bissau", "Guyana",
+
+            "Haiti", "Honduras", "Hungary",
+
+            "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy",
+
+            "Jamaica", "Japan", "Jordan",
+
+            "Kazakhstan", "Kenya", "Kiribati", "Kuwait", "Kyrgyzstan",
+
+            "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg",
+
+            "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Islands", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar",
+
+            "Namibia", "Nauru", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Korea", "North Macedonia", "Norway",
+
+            "Oman",
+
+            "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Poland", "Portugal",
+
+            "Qatar",
+
+            "Romania", "Russia", "Rwanda",
+
+            "Saint Kitts and Nevis", "Saint Lucia", "Saint Vincent and the Grenadines", "Samoa", "San Marino", "Sao Tome and Principe", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "Solomon Islands", "Somalia", "South Africa", "South Korea", "South Sudan", "Spain", "Sri Lanka", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria",
+
+            "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Tuvalu",
+
+            "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States", "Uruguay", "Uzbekistan",
+
+            "Vanuatu", "Vatican City", "Venezuela", "Vietnam",
+
+            "Yemen",
+
+            "Zambia", "Zimbabwe"
+        ];
+
+        const countrySelect = document.getElementById("country");
+
+        // Load countries dynamically
+        countries.forEach(country => {
+            const option = document.createElement("option");
+            option.value = country;
+            option.textContent = country;
+            countrySelect.appendChild(option);
+        });
+    </script>
+
+    <script src="/formHandler/league.js"></script>
+    <script src="/formHandler/club.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Add Jersey | Jersey Admin</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#446ce4",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#2552ca",
+                        "primary-container": "#1a2b3c",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "secondary-fixed": "#dce1ff",
+                        "on-tertiary-fixed": "#241a00",
+                        "on-surface": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#cca830",
+                        "on-tertiary-fixed-variant": "#574500",
+                        "on-secondary-fixed": "#00164e",
+                        "inverse-primary": "#b7c8de",
+                        "inverse-surface": "#213145",
+                        "surface-container": "#e5eeff",
+                        "surface-variant": "#d3e4fe",
+                        "primary-fixed": "#d2e4fb",
+                        "on-surface-variant": "#44474c",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "primary-fixed-dim": "#b7c8de",
+                        "tertiary": "#735c00",
+                        "background": "#f8f9ff",
+                        "on-tertiary-container": "#4f3e00",
+                        "tertiary-fixed": "#ffe088",
+                        "outline-variant": "#c4c6cd",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#fffbff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-bright": "#f8f9ff",
+                        "on-primary-container": "#8192a7",
+                        "on-background": "#0b1c30",
+                        "primary": "#041627",
+                        "on-primary-fixed": "#0b1d2d",
+                        "on-error-container": "#93000a",
+                        "outline": "#74777d",
+                        "on-secondary-fixed-variant": "#003baf",
+                        "surface-tint": "#4f6073",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed-variant": "#38485a",
+                        "tertiary-fixed-dim": "#e9c349"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "20px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "margin-desktop": "32px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-mono": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "data-mono": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .form-input-focus:focus {
+            outline: none;
+            border-color: #2552ca;
+            box-shadow: 0 0 0 2px rgba(37, 82, 202, 0.2);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .chart-container {
+            background-image: linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.02) 5%),
+                linear-gradient(to right, transparent 95%, rgba(0, 0, 0, 0.02) 5%);
+            background-size: 40px 40px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar-collapsed {
+                transform: translateX(-100%);
+            }
+
+            .main-expanded {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background font-body-md text-on-background min-h-screen">
+
+    <!-- Side Navigation Shell -->
+    <!-- Mobile Menu Overlay -->
+    <div class="fixed inset-0 bg-black/50 z-[55] hidden lg:hidden" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+    <!-- SideNavBar -->
+    <%- include('../snippets/adminSidebar.ejs') %>
+
+        <!-- Top Navigation Shell -->
+        <header
+            class="top-nav fixed top-0 right-0 left-0 h-16 bg-surface-container-lowest dark:bg-surface-container-low flex justify-between items-center px-4 lg:px-margin-desktop lg:ml-[280px] border-b border-outline-variant dark:border-outline shadow-sm z-40">
+            <div class="flex items-center gap-4 flex-1">
+                <button class="lg:hidden p-2 hover:bg-surface-container rounded-full text-on-surface-variant"
+                    onclick="toggleSidebar()">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div
+                    class="hidden sm:flex items-center bg-surface-container rounded-full px-4 py-1.5 w-full max-w-md focus-within:ring-2 focus-within:ring-secondary transition-all">
+                    <span class="material-symbols-outlined text-outline">search</span>
+                    <input
+                        class="bg-transparent border-none focus:ring-0 w-full text-body-md text-on-surface-variant placeholder:text-outline"
+                        placeholder="Search orders, customers, or SKUs..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-md">
+                <button
+                    class="hover:bg-surface-container dark:hover:bg-surface-container-high rounded-full p-2 transition-all text-on-surface-variant">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+                <div class="h-8 w-px bg-outline-variant mx-1"></div>
+                <div class="flex items-center gap-sm cursor-pointer group">
+                    <div class="text-right hidden xl:block">
+                        <p class="font-label-sm text-on-surface leading-none">Marcus Rashford</p>
+                        <p class="text-[10px] text-outline font-bold uppercase tracking-tighter">Fulfillment Lead</p>
+                    </div>
+                    <img alt="Administrator Profile"
+                        class="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-surface-container group-hover:border-secondary transition-colors object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrjhFvh8Vx-FtDKILoCQjjQXqq4nE6NtV3_DO4vPTQpdI0SBghLQgiYBy733TNu7e9Nz7EAS6Jv1oTiRCjFuWDo7mqk1-BwQr1tx4veSSKSEFzvb2mE7MTIvY-Tdn6ifQKq4PwtwO-ILMyt8ZZtbn-J3B1jP0D0Obpwrqea097xp1q0VlckwuUotEwJxtlsHpDuO_kH1h5QeBefe81LHU9SyWM1LE_Ox0nfT-w8oCILJv9rVhpd8Qe2UPICVVxmhc4XfYKaPKHWpc" />
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="lg:ml-[280px] pt-24 pb-xl px-4 md:px-margin-desktop transition-all duration-300 main-expanded"
+            id="main-content">
+            <div class="max-w-6xl mx-auto">
+                <!-- Header Section -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-4">
+                    <div>
+                        <h2
+                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
+                            Register New Product</h2>
+                        <p class="text-on-surface-variant mt-1 text-sm md:text-base">Populate the elite jersey database
+                            with
+                            precise details.</p>
+                    </div>
+
+                </div>
+
+                <!-- Form Layout -->
+                <form id="jerseyForm">
+                    <div class="grid grid-cols-12 gap-gutter">
+
+                        <!-- Left Column -->
+                        <div class="col-span-12 lg:col-span-8 space-y-gutter">
+                            <!-- Basic Info -->
+                            <section
+                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+                                <div class="h-1 w-full bg-secondary"></div>
+                                <div class="p-lg">
+                                    <div class="flex items-center gap-2 mb-lg">
+                                        <span class="material-symbols-outlined text-secondary">shield</span>
+                                        <h3 class="font-headline-md text-headline-md text-primary">Identity &amp;
+                                            Details</h3>
+                                    </div>
+                                    <div class="space-y-md">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">League</label>
+                                                <select id="league"
+                                                    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
+
+                                                    <option value="">Select League</option>
+
+                                                    <% leagues.forEach(league=> { %>
+
+                                                        <option value="<%= league._id %>">
+                                                            <%= league.name %>
+                                                        </option>
+
+                                                        <% }) %>
+
+                                                </select>
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">Club</label>
+                                                <select id="club"
+                                                    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
+
+                                                    <option value="">Select Club</option>
+
+                                                    <% clubs.forEach(club=> { %>
+
+                                                        <option value="<%= club._id %>"
+                                                            data-league="<%= club.league._id %>">
+
+                                                            <%= club.name %>
+
+                                                        </option>
+
+                                                        <% }) %>
+
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">Jersey Name</label>
+                                                <input id="jerseyName"
+                                                    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
+                                                    placeholder="e.g. Authentics Home Shirt" type="text" />
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">Season</label>
+                                                <input id="season"
+                                                    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
+                                                    type="text" value="2025/2026" />
+                                            </div>
+                                        </div>
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-on-surface-variant">Jersey Type</label>
+                                            <select id="jerseyType"
+                                                class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
+                                                <option>Home</option>
+                                                <option>Away</option>
+                                                <option>Third</option>
+                                                <option>Goalkeeper</option>
+                                            </select>
+                                        </div>
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-on-surface-variant">Description</label>
+                                            <textarea id="description"
+                                                class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
+                                                placeholder="Enter detailed specifications and fabric technology details..."
+                                                rows="4"></textarea>
+                                        </div>
+
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Primary Color</label>
+                                                    <input id="primaryColor" type="color"
+                                                        class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
+                                                </div>
+
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Secondary Color</label>
+                                                    <input id="secondaryColor" type="color"
+                                                        class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
+                                                </div>
+
+</div>
+                                    </div>
+                                </div>
+                            </section>
+                            <!-- Sizes -->
+                            <section
+                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+                                <div class="h-1 w-full bg-tertiary-container"></div>
+                                <div class="p-lg">
+                                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="material-symbols-outlined text-tertiary">inventory</span>
+                                            <h3 class="font-headline-md text-headline-md text-primary">Sizes &amp;
+                                                Quantities
+                                            </h3>
+                                        </div>
+                                        <span class="text-label-sm text-on-surface-variant italic">Stock per
+                                            variant</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-md">
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-center font-bold">S</label>
+                                            <input id="sizeS"
+                                                class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm"
+                                                placeholder="0" type="number" />
+                                        </div>
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-center font-bold">M</label>
+                                            <input id="sizeM"
+                                                class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm"
+                                                placeholder="0" type="number" />
+                                        </div>
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-center font-bold">L</label>
+                                            <input id="sizeL"
+                                                class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm"
+                                                placeholder="0" type="number" />
+                                        </div>
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-center font-bold">XL</label>
+                                            <input id="sizeXL"
+                                                class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm"
+                                                placeholder="0" type="number" />
+                                        </div>
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-center font-bold">XXL</label>
+                                            <input id="sizeXXL"
+                                                class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm"
+                                                placeholder="0" type="number" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                            <!-- Pricing -->
+                            <section
+                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+                                <div class="h-1 w-full bg-secondary-fixed"></div>
+                                <div class="p-lg">
+                                    <div class="flex items-center gap-2 mb-lg">
+                                        <span class="material-symbols-outlined text-secondary">payments</span>
+                                        <h3 class="font-headline-md text-headline-md text-primary">Pricing &amp;
+                                            Availability
+                                        </h3>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+                                        <div class="space-y-md">
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">Base Price
+                                                    (USD)</label>
+                                                <div class="relative">
+                                                    <span
+                                                        class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">$</span>
+                                                    <input id="price"
+                                                        class="w-full border border-outline-variant rounded-lg p-3 pl-8 form-input-focus transition-all font-data-mono text-sm"
+                                                        placeholder="120.00" type="number" />
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">Discount Price
+                                                    (USD)</label>
+                                                <div class="relative">
+                                                    <span
+                                                        class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">$</span>
+                                                    <input id="discountPrice"
+                                                        class="w-full border border-outline-variant rounded-lg p-3 pl-8 form-input-focus transition-all font-data-mono text-sm"
+                                                        placeholder="95.00" type="number" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="flex flex-col justify-center gap-6 md:border-l md:border-outline-variant md:pl-xl pt-6 md:pt-0">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex flex-col">
+                                                    <span class="font-bold text-primary">Featured Product</span>
+                                                    <span class="text-label-sm text-on-surface-variant">Promote on
+                                                        homepage</span>
+                                                </div>
+                                                <label class="toggle-switch">
+                                                    <input id="featured" type="checkbox" />
+                                                    <span class="toggle-slider"></span>
+                                                </label>
+                                            </div>
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex flex-col">
+                                                    <span class="font-bold text-primary">In Stock</span>
+                                                    <span class="text-label-sm text-on-surface-variant">Enable for
+                                                        purchase</span>
+                                                </div>
+                                                <label class="toggle-switch">
+                                                    <input id="inStock" checked="" type="checkbox" />
+                                                    <span class="toggle-slider"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <!-- Right Column (Gallery) -->
+                        <div class="col-span-12 lg:col-span-4">
+                            <section
+                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm lg:sticky lg:top-24">
+                                <div class="p-lg flex flex-col h-full">
+                                    <div class="flex items-center gap-2 mb-lg">
+                                        <span class="material-symbols-outlined text-secondary">collections</span>
+                                        <h3 class="font-headline-md text-headline-md text-primary">Product Gallery</h3>
+                                    </div>
+                                    <!-- Upload Zone -->
+                                    <div class="flex flex-col items-center justify-center border-2 border-dashed border-outline-variant rounded-xl p-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group"
+                                        id="dropZone">
+                                        <div
+                                            class="bg-surface-container-highest p-4 rounded-full mb-4 group-hover:scale-110 transition-transform">
+                                            <span
+                                                class="material-symbols-outlined text-secondary text-4xl">add_photo_alternate</span>
+                                        </div>
+                                        <p class="font-bold text-primary mb-1 text-center">Upload multiple images</p>
+                                        <p class="text-on-surface-variant text-label-sm text-center">Drag &amp; drop
+                                            high-res
+                                            shots</p>
+                                        <input accept="image/*" class="hidden" id="fileInput" multiple type="file" />
+                                    </div>
+                                    <!-- Preview -->
+                                    <div class="mt-lg">
+                                        <label
+                                            class="text-label-sm text-on-surface-variant block mb-2 uppercase tracking-widest font-bold">Active
+                                            Selection</label>
+                                        <div
+                                            class="aspect-[4/5] rounded-xl bg-surface-container border border-outline-variant overflow-hidden relative group">
+                                            <img alt="Product Preview"
+                                                class="h-full w-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                                                id="previewImg"
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuH7LaRg6EBFK2VXqleJecyxMigwTpjnTHkBpZcCegoZKk7rTrQ1BL6x6YrGZEBTd69Ub2emcprkUX_Da_u7GJi7jYS6mfxPPPEVNR3VRBWyo_wp2Hm37zAnIlh0_oJ25Zz2Qy1xAxeeVZlv0-wopG5ZHq3IXyfkk7S-KkhKfo5wfv2fAsEcfj3Vn8m7J2TlCwiuMqNLm2mS01-1GxEhViXhLLmDgx6-bJbhrMohdtDUC2TtSUVUjOxC9KoA24d_4Zw7Zaa05T7NU" />
+                                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent">
+                                            </div>
+                                            <div
+                                                class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-white">
+                                                <span class="text-label-sm font-bold">PRIMARY VIEW</span>
+                                                <button
+                                                    class="bg-white/20 hover:bg-white/40 p-1.5 rounded-lg backdrop-blur-md">
+                                                    <span class="material-symbols-outlined text-sm">fullscreen</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <!-- Thumbnails -->
+                                        <div class="grid grid-cols-4 gap-2 mt-4">
+                                            <div
+                                                class="aspect-square bg-surface border-2 border-secondary rounded-lg overflow-hidden cursor-pointer">
+                                                <img class="w-full h-full object-cover"
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuH7LaRg6EBFK2VXqleJecyxMigwTpjnTHkBpZcCegoZKk7rTrQ1BL6x6YrGZEBTd69Ub2emcprkUX_Da_u7GJi7jYS6mfxPPPEVNR3VRBWyo_wp2Hm37zAnIlh0_oJ25Zz2Qy1xAxeeVZlv0-wopG5ZHq3IXyfkk7S-KkhKfo5wfv2fAsEcfj3Vn8m7J2TlCwiuMqNLm2mS01-1GxEhViXhLLmDgx6-bJbhrMohdtDUC2TtSUVUjOxC9KoA24d_4Zw7Zaa05T7NU" />
+                                            </div>
+                                            <div
+                                                class="aspect-square bg-surface-container-high border border-outline-variant rounded-lg flex items-center justify-center text-outline cursor-pointer hover:bg-surface-container-highest transition-colors">
+                                                <span class="material-symbols-outlined">add</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <div id="jerseyFormMessage" class="hidden"></div>
+                            <button id="jerseySubmitBtn"
+                                class="flex-1 md:flex-none px-6 py-2.5 rounded-lg bg-secondary text-on-secondary font-semibold shadow-md hover:shadow-lg hover:brightness-110 active:scale-95 transition-all text-center"
+                                type="submit">
+                                Save Product
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <script>
+            function toggleSidebar() {
+                const sidebar = document.getElementById('sidebar');
+                const overlay = document.getElementById('sidebar-overlay');
+                sidebar.classList.toggle('sidebar-collapsed');
+                sidebar.classList.toggle('translate-x-0');
+                overlay.classList.toggle('hidden');
+            }
+
+            // Micro-interactions and effects
+            document.querySelectorAll('.group').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-2px)';
+                    card.style.transition = 'transform 0.2s ease-out';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0px)';
+                });
+            });
+
+            // Search bar focus effect
+            const searchInput = document.querySelector('input[type="text"]');
+            if (searchInput) {
+                searchInput.addEventListener('focus', () => {
+                    searchInput.parentElement.classList.add('ring-2', 'ring-secondary');
+                });
+                searchInput.addEventListener('blur', () => {
+                    searchInput.parentElement.classList.remove('ring-2', 'ring-secondary');
+                });
+            }
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+
+                const leagueSelect =
+                    document.getElementById("league");
+
+                const clubSelect =
+                    document.getElementById("club");
+
+                const allClubOptions =
+                    Array.from(clubSelect.options);
+
+                leagueSelect.addEventListener(
+                    "change",
+                    function () {
+
+                        const leagueId =
+                            this.value;
+
+                        clubSelect.innerHTML =
+                            '<option value="">Select Club</option>';
+
+                        allClubOptions.forEach(option => {
+
+                            if (
+                                !option.value ||
+                                option.dataset.league === leagueId
+                            ) {
+
+                                clubSelect.appendChild(
+                                    option.cloneNode(true)
+                                );
+
+                            }
+
+                        });
+
+                    }
+                );
+
+            });
+        </script>
+        
+        <script src="/formHandler/image_preview.js"></script>
+
+        <script src="/formHandler/jersey.js"></script>
+</body>
+
+</html>
