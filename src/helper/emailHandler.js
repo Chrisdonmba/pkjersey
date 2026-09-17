@@ -31,7 +31,7 @@ const sendOrderEmails = async ({
           <tr>
             <td style="padding: 8px; border: 1px solid #ddd;">${item.jerseyName || "Jersey"} (${item.size})</td>
             <td style="padding: 8px; border: 1px solid #ddd; text-align: center;">${item.quantity}</td>
-            <td style="padding: 8px; border: 1px solid #ddd; text-align: right;">$${item.price}</td>
+            <td style="padding: 8px; border: 1px solid #ddd; text-align: right;">₦${item.price}</td>
           </tr>
         `
           )
@@ -42,7 +42,7 @@ const sendOrderEmails = async ({
   if (adminEmail) {
     emailPromises.push(
       transporter.sendMail({
-        from: `"Store Admin Alert" <${process.env.EMAIL_USER}>`,
+        from: `"Pkjersey Admin" <${process.env.EMAIL_USER}>`,
         to: adminEmail,
         subject: `[ACTION REQUIRED] New Payment Verification #${order.orderNumber}`,
         html: `
@@ -92,7 +92,7 @@ const sendOrderEmails = async ({
   if (email) {
     emailPromises.push(
       transporter.sendMail({
-        from: `"Store Support" <${process.env.EMAIL_USER}>`,
+        from: `"Pkjersey" <${process.env.EMAIL_USER}>`,
         to: email,
         subject: `Order Confirmation #${order.orderNumber}`,
         html: `
@@ -117,7 +117,7 @@ const sendOrderEmails = async ({
               </tbody>
             </table>
 
-            <h3>Total Amount: $${totalAmount}</h3>
+            <h3>Total Amount: ₦${totalAmount}</h3>
 
             <h3>Delivery Address</h3>
             <p>${address}<br>${city || ""}, ${state || ""}</p>
@@ -140,7 +140,7 @@ const sendStatusUpdateEmail = async ({ order, newStatus }) => {
 
   try {
     await transporter.sendMail({
-      from: `"Store Support" <${process.env.EMAIL_USER}>`,
+      from: `"Pkjersey" <${process.env.EMAIL_USER}>`,
       to: order.email,
       subject: `Order Status Update - #${order.orderNumber}`,
       html: `
@@ -169,7 +169,7 @@ const sendPaymentConfirmedEmail = async ({ order }) => {
 
   try {
     await transporter.sendMail({
-      from: `"Store Support" <${process.env.EMAIL_USER}>`,
+      from: `"Pkjersey" <${process.env.EMAIL_USER}>`,
       to: order.email,
       subject: `Payment Confirmed - Order #${order.orderNumber}`,
       html: `
