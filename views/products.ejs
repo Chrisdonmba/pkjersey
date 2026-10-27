@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pk Jersey</title>
+    <link rel="icon" type="image/png" href="/image/falcons.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
+    <link href="/css/style.css" rel="stylesheet" />
+
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+        var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+        (function () {
+            var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+            s1.async = true;
+            s1.src = 'https://embed.tawk.to/6a9be21427a69434428b7945/default';
+            s1.charset = 'UTF-8';
+            s1.setAttribute('crossorigin', '*');
+            s0.parentNode.insertBefore(s1, s0);
+        })();
+    </script>
+    <!--End of Tawk.to Script-->
+</head>
+
+<body>
+    <header>
+        <!-- Navbar -->
+    <%- include('./snippets/navbar.ejs') %>    
+        
+
+        <!-- Hero Slider Section -->
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="hero d-flex align-items-center justify-content-center text-center"
+                        style="background-image: url('/image/all.jpeg')">
+                        <div>
+                            <h1>Get Your Dream Jersey Today</h1>
+                            <p class="lead">
+                                Top quality sports wears at unbeatable prices
+                            </p>
+                            <a href="/all-product" class="btn btn-primary px-4">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero d-flex align-items-center justify-content-center text-center"
+                        style="background-image: url('/image/psg.jpeg')">
+                        <div>
+                            <h1>Wear What The Pros Wear</h1>
+                            <p class="lead">Official kits from your favorite teams</p>
+                            <a href="/all-product" class="btn btn-primary px-4">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="hero d-flex align-items-center justify-content-center text-center" style="
+                background-image: url('/assets/img/Arsenal 2024-25 home kit .jpg.webp');
+              ">
+                        <div>
+                            <h1>Join The Style Game</h1>
+                            <p class="lead">Look good. Play better. Be legendary.</p>
+                            <a href="/all-product" class="btn btn-primary px-4">Shop Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- league logos -->
+
+
+    <!-- Products Section -->
+    <section id="products" class="py-5">
+        <div class="container">
+            <h2 class="mb-4 text-center">Our Jerseys</h2>
+
+            <div class="row g-4 pb-3">
+
+                <% jerseys.forEach(jersey=> { %>
+
+                    <% if (jersey.league && jersey.league.name !=="Others" ) { %>
+
+                        <div class="col-md-3">
+                            <div class="card product-card border-0">
+
+                                <img src="<%= jersey.images && jersey.images.length ? jersey.images[0] : '/assets/img/no-image.jpg' %>"
+                                    class="card-img-top" alt="<%= jersey.name %>" />
+
+                                <div class="card-body text-center">
+
+                                    <h5 class="card-title">
+                                        <%= jersey.name %>
+                                    </h5>
+
+                                    <p class="card-text">
+                                        ₦<%= jersey.discountPrice || jersey.price %>
+                                    </p>
+
+                                    <div class="mb-2">
+
+                                        <select class="form-select jerseySize mb-2">
+                                            <% jersey.sizes.forEach(size=> { %>
+
+                                                <% if(size.quantity> 0){ %>
+
+                                                    <option value="<%= size.size %>">
+                                                        <%= size.size %>
+                                                    </option>
+
+                                                    <% } %>
+
+                                                        <% }) %>
+                                        </select>
+
+                                    </div>
+
+                                    <button class="btn btn-primary addToCartBtn" data-id="<%= jersey._id %>"
+                                        data-name="<%= jersey.name %>"
+                                        data-price="<%= jersey.discountPrice || jersey.price %>"
+                                        data-image="<%= jersey.images && jersey.images.length ? jersey.images[0] : '/assets/img/no-image.jpg' %>">
+
+                                        Add to Cart
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <% } %>
+
+                            <% }) %>
+
+            </div>
+
+
+        </div>
+    </section>
+
+   
+
+    <!-- Footer -->
+    <%- include('./snippets/footer.ejs') %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- league icons script -->
+    <script>
+        document.querySelectorAll(".league-icon").forEach((icon) => {
+            icon.addEventListener("click", function () {
+                const target = this.getAttribute("data-bs-target");
+                const triggerEl = document.querySelector(
+                    `.nav-link[data-bs-target='${target}']`
+                );
+                if (triggerEl) {
+                    bootstrap.Tab.getOrCreateInstance(triggerEl).show();
+                    document
+                        .querySelector("#shop-your-team")
+                        .scrollIntoView({ behavior: "smooth" });
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        document
+            .getElementById("shop-your-team")
+            .addEventListener("click", function () {
+                document.getElementById("leagueTabsContent").style.display = "block";
+            });
+    </script>
+
+
+    <!-- Cart  -->
+
+    <style>
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            /* Updated to hide off-screen on any device size */
+            width: 100%;
+            /* Take full width on mobile */
+            max-width: 420px;
+            /* Restrict width on larger screens */
+            height: 50vh;
+            /* Takes half of the screen height */
+            background: #fff;
+            z-index: 9999;
+            transition: .3s;
+            box-shadow: -4px 0 15px rgba(0, 0, 0, .15);
+            display: flex;
+            flex-direction: column;
+            border-bottom-left-radius: 12px;
+            /* Adds nice rounded corner */
+        }
+
+        .cart-sidebar.show {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #cartItems {
+            flex: 1;
+            overflow-y: auto;
+            /* Only items scroll inside */
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-footer {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            background: #fff;
+            /* Ensures footer & checkout button stay fixed at the bottom of the 50vh box */
+            margin-top: auto;
+        }
+    </style>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const cartBtn =
+                document.getElementById("cartBtn");
+
+            const closeCart =
+                document.getElementById("closeCart");
+
+            const cartSidebar =
+                document.getElementById("cartSidebar");
+
+            const cartItems =
+                document.getElementById("cartItems");
+
+            const cartTotal =
+                document.getElementById("cartTotal");
+
+            const cartCount =
+                document.getElementById("cartCount");
+
+            let cart =
+                JSON.parse(
+                    localStorage.getItem("cart")
+                ) || [];
+
+
+
+            cartBtn.addEventListener("click", () => {
+
+                // Don't open cart if checkout modal is visible
+                const modalElement =
+                    document.getElementById("checkoutModal");
+
+                if (modalElement.classList.contains("show")) {
+
+                    return;
+
+                }
+
+                cartSidebar.classList.add("show");
+
+            });
+
+
+
+            closeCart.addEventListener(
+                "click",
+                () => {
+
+                    cartSidebar.classList.remove(
+                        "show"
+                    );
+
+                }
+            );
+
+
+
+            document
+                .querySelectorAll(".addToCartBtn")
+                .forEach(btn => {
+
+                    btn.addEventListener(
+                        "click",
+                        () => {
+
+                            const card =
+                                btn.closest(".card");
+
+                            const size =
+                                card.querySelector(".jerseySize").value;
+
+                            const product = {
+
+                                id:
+                                    btn.dataset.id,
+
+                                name:
+                                    btn.dataset.name,
+
+                                price:
+                                    Number(btn.dataset.price),
+
+                                image:
+                                    btn.dataset.image,
+
+                                size,
+
+                                qty: 1
+                            };
+
+                            const existing =
+                                cart.find(
+                                    item =>
+                                        item.id === product.id &&
+                                        item.size === product.size
+                                );
+
+                            if (existing) {
+
+                                existing.qty++;
+
+                            } else {
+
+                                cart.push(
+                                    product
+                                );
+
+                            }
+
+                            renderCart();
+
+                        }
+                    );
+
+                });
+
+
+
+            function renderCart() {
+
+                cartItems.innerHTML = "";
+
+                let total = 0;
+
+                cart.forEach(
+                    (
+                        item,
+                        index
+                    ) => {
+
+                        total +=
+                            item.price *
+                            item.qty;
+
+                        cartItems.innerHTML += `
+                    <div class="cart-item">
+
+                        <img
+                            src="${item.image}"
+                            alt="${item.name}">
+
+                        <div style="flex:1">
+
+                            <h6>${item.name}</h6>
+
+<small class="text-muted">
+
+Size:
+${item.size}
+
+</small>
+
+                            <p>
+                                ₦${item.price}
+                            </p>
+
+                            <div class="d-flex align-items-center gap-2">
+
+                                <button
+                                    class="btn btn-sm btn-outline-secondary decreaseQty"
+                                    data-index="${index}">
+                                    -
+                                </button>
+
+                                <span>
+                                    ${item.qty}
+                                </span>
+
+                                <button
+                                    class="btn btn-sm btn-outline-secondary increaseQty"
+                                    data-index="${index}">
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                            class="btn btn-sm btn-danger removeItem"
+                            data-index="${index}">
+
+                            ×
+
+                        </button>
+
+                    </div>
+                `;
+                    }
+                );
+
+                cartTotal.textContent =
+                    total.toFixed(2);
+
+                /*
+                |--------------------------------------------------------------------------
+                | Checkout Total
+                |--------------------------------------------------------------------------
+                */
+
+                const checkoutTotal =
+                    document.getElementById("checkoutTotal");
+
+                if (checkoutTotal) {
+
+                    checkoutTotal.textContent =
+                        total.toFixed(2);
+
+                }
+
+                cartCount.textContent =
+                    cart.reduce(
+                        (
+                            total,
+                            item
+                        ) =>
+                            total +
+                            item.qty,
+                        0
+                    );
+
+                localStorage.setItem(
+                    "cart",
+                    JSON.stringify(cart)
+                );
+
+                attachCartEvents();
+
+            }
+
+
+
+            function attachCartEvents() {
+
+                document
+                    .querySelectorAll(
+                        ".increaseQty"
+                    )
+                    .forEach(btn => {
+
+                        btn.addEventListener(
+                            "click",
+                            () => {
+
+                                const index =
+                                    btn.dataset.index;
+
+                                cart[
+                                    index
+                                ].qty++;
+
+                                renderCart();
+
+                            }
+                        );
+
+                    });
+
+
+
+                document
+                    .querySelectorAll(
+                        ".decreaseQty"
+                    )
+                    .forEach(btn => {
+
+                        btn.addEventListener(
+                            "click",
+                            () => {
+
+                                const index =
+                                    btn.dataset.index;
+
+                                if (
+                                    cart[index]
+                                        .qty > 1
+                                ) {
+
+                                    cart[
+                                        index
+                                    ].qty--;
+
+                                } else {
+
+                                    cart.splice(
+                                        index,
+                                        1
+                                    );
+
+                                }
+
+                                renderCart();
+
+                            }
+                        );
+
+                    });
+
+
+
+                document
+                    .querySelectorAll(
+                        ".removeItem"
+                    )
+                    .forEach(btn => {
+
+                        btn.addEventListener(
+                            "click",
+                            () => {
+
+                                const index =
+                                    btn.dataset.index;
+
+                                cart.splice(
+                                    index,
+                                    1
+                                );
+
+                                renderCart();
+
+                            }
+                        );
+
+                    });
+
+            }
+
+
+
+            document
+                .getElementById("checkoutBtn")
+                .addEventListener("click", () => {
+
+                    if (cart.length === 0) {
+
+                        Swal.fire({
+                            icon: "info",
+                            title: "Empty Cart",
+                            text: "Your cart is empty.",
+                            confirmButtonColor: "#198754"
+                        });
+
+                        return;
+
+                    }
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Hide Cart Sidebar
+                    |--------------------------------------------------------------------------
+                    */
+
+                    cartSidebar.classList.remove("show");
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Show Checkout Modal
+                    |--------------------------------------------------------------------------
+                    */
+
+
+                    /*
+          |--------------------------------------------------------------------------
+          | Calculate Checkout Total
+          |--------------------------------------------------------------------------
+          */
+
+                    let total = 0;
+
+                    cart.forEach(item => {
+
+                        total += item.price * item.qty;
+
+                    });
+
+                    document.getElementById("checkoutTotal").textContent =
+                        total.toFixed(2);
+
+                    /*
+                    |--------------------------------------------------------------------------
+                    | Show Checkout Modal
+                    |--------------------------------------------------------------------------
+                    */
+
+                    const checkoutModal =
+                        new bootstrap.Modal(
+                            document.getElementById("checkoutModal")
+                        );
+
+                    checkoutModal.show();
+
+                });
+
+
+            const checkoutModalElement =
+                document.getElementById("checkoutModal");
+
+            checkoutModalElement.addEventListener(
+                "show.bs.modal",
+                () => {
+
+                    // Ensure cart is hidden
+                    cartSidebar.classList.remove("show");
+
+                }
+            );
+
+
+            renderCart();
+
+        });
+
+    </script>
+
+    <div id="cartSidebar" class="cart-sidebar">
+
+        <div class="cart-header">
+
+            <h5 class="mb-0">
+                Shopping Cart
+            </h5>
+
+            <button id="closeCart" class="btn btn-sm btn-danger">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-footer">
+
+            <h5 class="mb-3">
+                Total:
+                ₦<span id="cartTotal">0.00</span>
+            </h5>
+
+            <button id="checkoutBtn" class="btn btn-success w-100">
+
+                Proceed To Checkout
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+
+                        Checkout
+
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <form id="checkoutForm">
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+
+                                <input type="text" name="customerName" class="form-control mb-3" placeholder="Full Name"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <input type="text" name="phone" class="form-control mb-3" placeholder="Phone Number"
+                                    required>
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <input type="email" name="email" class="form-control mb-3" placeholder="Email">
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <input type="text" name="state" class="form-control mb-3" placeholder="State">
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <input type="text" name="city" class="form-control mb-3" placeholder="City">
+
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <textarea name="address" class="form-control" rows="3" placeholder="Delivery Address"
+                                    required></textarea>
+
+                            </div>
+
+                            <div class="col-12 mb-3">
+
+                                <div class="alert alert-success d-flex justify-content-between align-items-center">
+
+                                    <strong>Total Amount To Pay</strong>
+
+                                    <h4 class="mb-0 text-success">
+
+                                        ₦<span id="checkoutTotal">0.00</span>
+
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                            <input type="hidden" name="paymentMethod" value="Bank Transfer">
+
+                            <div class="col-md-6 mb-4">
+
+                                <h5 class="mb-3">
+                                    Payment Details
+                                </h5>
+
+                                <% if(accounts && accounts.length> 0){ %>
+
+                                    <% accounts.forEach(account=> { %>
+
+                                        <% if(account.active){ %>
+
+                                            <div class="card border-success mb-3">
+
+                                                <div class="card-body">
+
+                                                    <h5 class="text-success mb-2">
+                                                        <%= account.bankName %>
+                                                    </h5>
+
+                                                    <p class="mb-1">
+                                                        <strong>Account Name:</strong>
+                                                        <%= account.accountName %>
+                                                    </p>
+
+                                                    <div class="d-flex justify-content-between align-items-center">
+
+                                                        <h4 class="mb-0" id="acc<%= account._id %>">
+                                                            <%= account.accountNumber %>
+                                                        </h4>
+
+                                                        <button type="button" class="btn btn-outline-success btn-sm"
+                                                            onclick="copyAccount('acc<%= account._id %>')">
+
+                                                            Copy
+
+                                                        </button>
+
+                                                    </div>
+
+                                                    <% if(account.instructions){ %>
+
+                                                        <div class="alert alert-warning mt-3 mb-0">
+
+                                                            <%= account.instructions %>
+
+                                                        </div>
+
+                                                        <% } %>
+
+                                                </div>
+
+                                            </div>
+
+                                            <% } %>
+
+                                                <% }) %>
+
+                                                    <% } %>
+
+                            </div>
+
+
+                            <div class="col-md-6 mb-3">
+
+                                <label class="form-label">
+                                    Upload Payment Proof
+                                </label>
+
+                                <!-- <input type="file" name="paymentProof" class="form-control" accept=".jpg,.jpeg,.png,.webp" required> -->
+
+                                <div class="mb-3">
+                                    <label for="paymentProof" class="form-label">Upload Payment Receipt</label>
+                                    <input type="file" class="form-control" id="paymentProof" name="paymentProof"
+                                        accept="image/*" required>
+
+                                    <!-- Image Preview Container -->
+                                    <div id="receiptPreviewContainer" class="mt-3 d-none text-center">
+                                        <p class="small text-muted mb-1 text-start">Receipt Preview:</p>
+                                        <img id="receiptPreview" src="" alt="Payment Receipt Preview"
+                                            class="img-fluid rounded border p-1 shadow-sm"
+                                            style="max-height: 200px; object-fit: contain;">
+                                    </div>
+                                </div>
+
+                                <small class="text-muted">
+                                    Upload the screenshot or receipt of your bank transfer.
+                                </small>
+
+                            </div>
+
+
+                        </div>
+
+                        <button type="submit" class="btn btn-success mt-3 w-100">
+
+                            Pay Now
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function copyAccount(id) {
+
+            const accountNumber =
+                document.getElementById(id).innerText;
+
+            navigator.clipboard.writeText(accountNumber);
+
+            Swal.fire({
+                icon: "success",
+                title: "Copied",
+                text: "Account number copied successfully.",
+                timer: 1500,
+                showConfirmButton: false
+            });
+
+        }
+
+    </script>
+
+
+    <script>
+        document
+            .getElementById("checkoutForm")
+            .addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalBtnHtml = submitBtn.innerHTML;
+
+                // 1. Cart Validation
+                const cartData = JSON.parse(localStorage.getItem("cart")) || [];
+                if (cartData.length === 0) {
+                    Swal.fire({
+                        icon: "warning",
+                        title: "Cart Empty",
+                        text: "Please add at least one jersey to your cart.",
+                    });
+                    return;
+                }
+
+                // 2. Payment Proof File Validation
+                const fileInput = e.target.querySelector('input[type="file"]');
+                const file = fileInput?.files[0];
+
+                if (!file) {
+                    Swal.fire({
+                        icon: "warning",
+                        title: "Payment Proof Required",
+                        text: "Please upload an image of your payment receipt.",
+                    });
+                    return;
+                }
+
+                // Validate image MIME type
+                const allowedTypes = ["image/jpeg", "image/png", "image/jpg", "image/webp"];
+                if (!allowedTypes.includes(file.type)) {
+                    Swal.fire({
+                        icon: "warning",
+                        title: "Invalid File Type",
+                        text: "Please upload a valid image file (JPG, PNG, or WEBP).",
+                    });
+                    return;
+                }
+
+                // Validate file size (Max 5MB)
+                const MAX_SIZE = 5 * 1024 * 1024; // 5MB in bytes
+                if (file.size > MAX_SIZE) {
+                    Swal.fire({
+                        icon: "warning",
+                        title: "File Too Large",
+                        text: "Payment receipt image must be smaller than 5MB.",
+                    });
+                    return;
+                }
+
+                const restoreBtn = () => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnHtml;
+                };
+
+                // Set button loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `
+        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+        Processing Order...
+      `;
+
+                const form = new FormData(e.target);
+                form.append("cart", JSON.stringify(cartData));
+                form.set("paymentMethod", "Bank Transfer");
+
+                try {
+                    const response = await fetch("/order/checkout", {
+                        method: "POST",
+                        body: form,
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        cart = [];
+                        localStorage.removeItem("cart");
+
+                        if (typeof renderCart === "function") {
+                            renderCart();
+                        }
+
+                        Swal.fire({
+                            icon: "success",
+                            title: "Order Submitted",
+                            html: `
+              <p>${result.message}</p>
+              <br>
+              <strong>Order Number</strong><br>
+              ${result.orderNumber}
+            `,
+                            confirmButtonColor: "#198754",
+                        }).then(() => {
+                            // Reload the page once user confirms SweetAlert modal
+                            window.location.reload();
+                        });
+                    } else {
+                        restoreBtn();
+
+                        Swal.fire({
+                            icon: "warning",
+                            title: "Unable to Complete Order",
+                            text: result.message,
+                            confirmButtonColor: "#198754",
+                        });
+                    }
+                } catch (err) {
+                    console.error(err);
+                    restoreBtn();
+
+                    Swal.fire({
+                        icon: "error",
+                        title: "Server Error",
+                        text: "Unable to submit your order. Please try again.",
+                        confirmButtonColor: "#dc3545",
+                    });
+                }
+            });
+    </script>
+
+    <script>
+        const paymentInput = document.getElementById("paymentProof");
+        const previewContainer = document.getElementById("receiptPreviewContainer");
+        const previewImage = document.getElementById("receiptPreview");
+        const checkoutForm = document.getElementById("checkoutForm");
+
+        // Show image preview on file selection
+        paymentInput.addEventListener("change", (e) => {
+            const file = e.target.files[0];
+
+            if (file && file.type.startsWith("image/")) {
+                previewImage.src = URL.createObjectURL(file);
+                previewContainer.classList.remove("d-none");
+            } else {
+                // Clear and hide if file is removed or invalid
+                previewImage.src = "";
+                previewContainer.classList.add("d-none");
+            }
+        });
+
+        // Hide preview when the form resets on submission
+        checkoutForm.addEventListener("reset", () => {
+            previewImage.src = "";
+            previewContainer.classList.add("d-none");
+        });
+    </script>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("clearCart") === "true") {
+            localStorage.removeItem("cart");
+
+            window.history.replaceState({}, "", "/");
+        }
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script type="text/javascript">
+        (function () {
+            var options = {
+                whatsapp: "+2348149395352", // WhatsApp number
+                call_to_action: "Message us", // Call to action
+                position: "left", // Position may be 'right' or 'left'
+            };
+            var proto = document.location.protocol, host = "getbutton.io", url = proto + "//static." + host;
+            var s = document.createElement('script'); s.type = 'text/javascript'; s.async = true; s.src = url + '/widget-send-button/js/init.js';
+            s.onload = function () { WhWidgetSendButton.init(host, proto, options); };
+            var x = document.getElementsByTagName('script')[0]; x.parentNode.insertBefore(s, x);
+        })();
+    </script>
+</body>
+
+</html>

@@ -61,7 +61,7 @@ form.d-flex button:hover {
 /* ---------------- HERO SECTION ---------------- */
 .hero {
   background-size: cover;
-  height: 100vh;
+  height: 50vh;
   padding-top: 70px;
   display: flex;
   align-items: center;
@@ -107,7 +107,7 @@ form.d-flex button:hover {
   overflow: hidden;
 }
 
-/* ---------------- PRODUCTS ---------------- */
+/* ---------------- PRODUCTS ----------------
 #products {
   background-color: #f9f9f9;
 }
@@ -164,6 +164,109 @@ form.d-flex button:hover {
 
 .btn-primary:hover {
   background-color: #ff6f20;
+} */
+
+/* ---------------- PRODUCTS ---------------- */
+/* ---------------- PRODUCTS ---------------- */
+#products {
+  background-color: #f9f9f9;
+}
+
+#products h2,
+#products h3 {
+  text-align: center;
+  font-weight: bold;
+  font-family: "Poppins", sans-serif;
+}
+
+#products h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Row Container */
+.jersey-row-slider {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 15px;
+  width: 100%;
+}
+
+/* Desktop: Standard 4 columns per row */
+.jersey-row-slider .product-col {
+  flex: 0 0 calc(25% - 11.25px);
+  max-width: calc(25% - 11.25px);
+}
+
+/* Mobile: Each row becomes an independent horizontal slider */
+@media (max-width: 768px) {
+  .jersey-row-slider {
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+    scrollbar-width: thin;
+  }
+
+  .jersey-row-slider::-webkit-scrollbar {
+    height: 6px;
+  }
+  .jersey-row-slider::-webkit-scrollbar-thumb {
+    background: #e85d11;
+    border-radius: 3px;
+  }
+
+  .jersey-row-slider .product-col {
+    flex: 0 0 80% !important;
+    max-width: 80% !important;
+    min-width: 80% !important;
+    scroll-snap-align: start;
+  }
+}
+
+.product-card {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease-in-out;
+  height: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  height: 250px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+}
+
+.card-text {
+  color: #444;
+  font-size: 1rem;
+  font-family: "Libre Baskerville", serif;
+}
+
+.btn-primary {
+  background-color: #e85d11 !important;
+  border-color: #e85d11 !important;
+  border-radius: 30px;
+  padding: 0.5rem 1.2rem;
+  border: none;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+  background-color: #ff6f20 !important;
+  border-color: #ff6f20 !important;
 }
 
 /* ---------------- CONTACT SECTION ---------------- */

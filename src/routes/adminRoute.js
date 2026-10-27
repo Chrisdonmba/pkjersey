@@ -39,6 +39,8 @@ route.get('/add-bank', checkAdmin, adminCont.get_add_bank),
 route.post('/leagues', checkAdmin, uploadLeague.single("logo"), adminCont.createLeague),
 route.post('/club', checkAdmin, uploadClub.single("logo"), adminCont.create_club), 
 route.post('/jerseys', checkAdmin, uploadJersey.array('images', 5), adminCont.createJersey);
+// route.post('/update-jerseys', checkAdmin, uploadJersey.array('images', 5), adminCont.updateJersey);
+route.post('/update-jerseys/:id', checkAdmin, uploadJersey.array('images', 5), adminCont.updateJersey);
 route.post("/orders/:id/status", checkAdmin, adminCont.updateOrderStatus); 
 route.post("/payment-methods", checkAdmin, adminCont.createPaymentMethod);
 

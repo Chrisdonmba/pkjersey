@@ -625,186 +625,185 @@ module.exports = {
 
 
     createJersey: async (req, res) => {
+    try {
+        const {
+            category,
+            league,
+            club,
+            country,
+            name,
+            description,
+            season,
+            jerseyType,
+            price,
+            discountPrice,
+            featured,
+            inStock
+        } = req.body;
 
+        if (!name || !jerseyType || !price) {
+            return res.status(400).json({
+                success: false,
+                message: "Required fields missing"
+            });
+        }
+
+        let leagueId = null;
+        let clubId = null;
+        let countryName = null;
+
+        if (category === "Club") {
+            if (!league || !club) {
+                return res.status(400).json({ success: false, message: "League and Club are required for club jerseys" });
+            }
+            const leagueExists = await League.findById(league);
+            if (!leagueExists) return res.status(404).json({ success: false, message: "League not found" });
+
+            const clubExists = await Club.findById(club);
+            if (!clubExists) return res.status(404).json({ success: false, message: "Club not found" });
+
+            leagueId = league;
+            clubId = club;
+        } else if (category === "Country") {
+            if (!country) {
+                return res.status(400).json({ success: false, message: "Country name is required" });
+            }
+            countryName = country;
+        }
+
+        const imagePaths = [];
+        if (req.files) {
+            req.files.forEach(file => {
+                imagePaths.push(`/uploads/jerseys/${file.filename}`);
+            });
+        }
+
+        await Jersey.create({
+            category: category || "Club",
+            league: leagueId,
+            club: clubId,
+            country: countryName,
+            name,
+            description,
+            season,
+            jerseyType,
+            images: imagePaths,
+            sizes: JSON.parse(req.body.sizes),
+            price,
+            discountPrice,
+            featured: featured === "true",
+            inStock: inStock === "true"
+        });
+
+        return res.status(201).json({
+            success: true,
+            message: "Jersey created successfully",
+            redirectURL: '/admin/home'
+        });
+
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            success: false,
+            message: "Server error"
+        });
+    }
+},
+
+
+    updateJersey: async (req, res) => {
         try {
+            const jerseyId = req.params.id;
 
-            const {
-                league,
-                club,
-                name,
-                description,
-                season,
-                jerseyType,
-                price,
-                discountPrice,
-                featured,
-                inStock
-            } = req.body;
-
-            if (
-                !league ||
-                !club ||
-                !name ||
-                !jerseyType ||
-                !price
-            ) {
-                return res.status(400).json({
-                    success: false,
-                    message: "Required fields missing"
-                });
+            const existingJersey = await Jersey.findById(jerseyId);
+            if (!existingJersey) {
+                return res.status(404).json({ success: false, message: 'Jersey not found' });
             }
 
-            const leagueExists =
-                await League.findById(league);
+            const sizes = [
+                { size: 'S', quantity: Number(req.body.sizeS) || 0 },
+                { size: 'M', quantity: Number(req.body.sizeM) || 0 },
+                { size: 'L', quantity: Number(req.body.sizeL) || 0 },
+                { size: 'XL', quantity: Number(req.body.sizeXL) || 0 },
+                { size: 'XXL', quantity: Number(req.body.sizeXXL) || 0 }
+            ];
 
-            if (!leagueExists) {
-                return res.status(404).json({
-                    success: false,
-                    message: "League not found"
-                });
+            let updatedImages = existingJersey.images;
+            if (req.files && req.files.length > 0) {
+                const newImagePaths = req.files.map(file => `/uploads/jerseys/${file.filename}`);
+                updatedImages = [...newImagePaths, ...existingJersey.images];
             }
 
-            const clubExists =
-                await Club.findById(club);
+            const updateData = {
+                league: req.body.league,
+                club: req.body.club,
+                name: req.body.name,
+                season: req.body.season,
+                jerseyType: req.body.jerseyType,
+                description: req.body.description,
+                price: Number(req.body.price),
+                discountPrice: req.body.discountPrice ? Number(req.body.discountPrice) : undefined,
+                featured: req.body.featured === 'on' || req.body.featured === true,
+                inStock: req.body.inStock === 'on' || req.body.inStock === true,
+                sizes: sizes,
+                images: updatedImages
+            };
 
-            if (!clubExists) {
-                return res.status(404).json({
-                    success: false,
-                    message: "Club not found"
-                });
-            }
+            const updatedJersey = await Jersey.findByIdAndUpdate(jerseyId, updateData, {
+                new: true,
+                runValidators: true
+            });
+            
+            
 
-            const imagePaths = [];
-
-            if (req.files) {
-
-                req.files.forEach(file => {
-
-                    imagePaths.push(
-                        `/uploads/jerseys/${file.filename}`
-                    );
-
-                });
-
-            }
-
-            const jersey =
-                await Jersey.create({
-
-                    league,
-                    club,
-                    name,
-                    description,
-                    season,
-                    jerseyType,
-
-                    images: imagePaths,
-
-                    sizes: JSON.parse(
-                        req.body.sizes
-                    ),
-
-                    price,
-
-                    discountPrice,
-
-                    featured:
-                        featured === "true",
-
-                    inStock:
-                        inStock === "true"
-
-                });
-
-            return res.status(201).json({
+            res.status(200).json({
                 success: true,
-                message: "Jersey created successfully",
-                redirectURL: '/admin/home'
+                message: 'Product updated successfully',
+                jersey: updatedJersey
             });
 
         } catch (error) {
-
-            console.error(error);
-
-            return res.status(500).json({
+            console.error('Error updating jersey:', error);
+            res.status(500).json({
                 success: false,
-                message: "Server error"
+                message: 'Server error while updating product',
+                error: error.message
             });
-
         }
-
     },
 
-    // updateOrderStatus: async (req, res) => {
-    //     try {
 
-    //         const { id } = req.params;
-
-
-
-    //         const { orderStatus } = req.body;
-
-
-
-    //         if (!orderStatus) {
-
-    //             return res.status(400).send("Order status is required.");
-
-    //         }
-
-    //         const order = await Order.findById(id);
-
-    //         if (!order) {
-
-    //             return res.status(404).send("Order not found.");
-
-    //         }
-
-    //         order.orderStatus = orderStatus;
-
-    //         await order.save();
-
-    //         return res.redirect(`/admin/view-order/${id}`);
-
-    //     } catch (err) {
-
-    //         console.log(err);
-
-    //         return res.status(500).send("Server Error");
-
-    //     }
-    // },
     updateOrderStatus: async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { orderStatus } = req.body;
+        try {
+            const { id } = req.params;
+            const { orderStatus } = req.body;
 
-    if (!orderStatus) {
-      return res.status(400).send("Order status is required.");
-    }
+            if (!orderStatus) {
+                return res.status(400).send("Order status is required.");
+            }
 
-    const order = await Order.findById(id);
+            const order = await Order.findById(id);
 
-    if (!order) {
-      return res.status(404).send("Order not found.");
-    }
+            if (!order) {
+                return res.status(404).send("Order not found.");
+            }
 
-    const previousStatus = order.orderStatus;
+            const previousStatus = order.orderStatus;
 
-    order.orderStatus = orderStatus;
-    await order.save();
+            order.orderStatus = orderStatus;
+            await order.save();
 
-    // Send status update email if the status actually changed
-    if (previousStatus !== orderStatus) {
-      await sendStatusUpdateEmail({ order, newStatus: orderStatus });
-    }
+            // Send status update email if the status actually changed
+            if (previousStatus !== orderStatus) {
+                await sendStatusUpdateEmail({ order, newStatus: orderStatus });
+            }
 
-    return res.redirect(`/admin/view-order/${id}`);
-  } catch (err) {
-    console.log(err);
-    return res.status(500).send("Server Error");
-  }
-},
+            return res.redirect(`/admin/view-order/${id}`);
+        } catch (err) {
+            console.log(err);
+            return res.status(500).send("Server Error");
+        }
+    },
 
 
     createPaymentMethod: async (req, res) => {
@@ -907,57 +906,30 @@ module.exports = {
 
     },
 
-    // confirmPayment: async (req, res) => {
 
-    //     try {
-
-    //         const order = await Order.findById(req.params.id);
-
-    //         if (!order) {
-
-    //             return res.redirect("/admin/orders");
-
-    //         }
-
-    //         order.paymentStatus = "Paid";
-    //         order.orderStatus = "Processing";
-
-    //         await order.save();
-
-    //         res.redirect("/admin/orders");
-
-    //     } catch (error) {
-
-    //         console.log(error);
-
-    //         res.redirect("back");
-
-    //     }
-
-    // },
 
     confirmPayment: async (req, res) => {
-  try {
-    const order = await Order.findById(req.params.id);
+        try {
+            const order = await Order.findById(req.params.id);
 
-    if (!order) {
-      return res.redirect("/admin/orders");
-    }
+            if (!order) {
+                return res.redirect("/admin/orders");
+            }
 
-    order.paymentStatus = "Paid";
-    order.orderStatus = "Processing";
+            order.paymentStatus = "Paid";
+            order.orderStatus = "Processing";
 
-    await order.save();
+            await order.save();
 
-    // Send confirmation email to customer
-    await sendPaymentConfirmedEmail({ order });
+            // Send confirmation email to customer
+            await sendPaymentConfirmedEmail({ order });
 
-    res.redirect("/admin/orders");
-  } catch (error) {
-    console.log(error);
-    res.redirect("back");
-  }
-},
+            res.redirect("/admin/orders");
+        } catch (error) {
+            console.log(error);
+            res.redirect("back");
+        }
+    },
 
     // account management functions can be added here in the future
     enableAccount: async (req, res) => {
@@ -1207,34 +1179,34 @@ module.exports = {
 
 
     getEditClubPage: async (req, res) => {
-    try {
-        const clubId = req.params.id;
+        try {
+            const clubId = req.params.id;
 
-        if (!mongoose.Types.ObjectId.isValid(clubId)) {
-            return res.redirect('/admin/league&club');
+            if (!mongoose.Types.ObjectId.isValid(clubId)) {
+                return res.redirect('/admin/league&club');
+            }
+
+            // Fetch the club (with populated league details) and all leagues in parallel
+            const [club, leagues] = await Promise.all([
+                Club.findById(clubId).populate('league'), // Added .populate('league') here
+                League.find().sort({ name: 1 })
+            ]);
+
+            if (!club) {
+                return res.redirect('/admin/league&club');
+            }
+
+            res.render('./adminViews/edit_club', {
+                pageTitle: 'Edit Club',
+                club,
+                leagues
+            });
+
+        } catch (error) {
+            console.error("Error loading edit club page:", error);
+            res.redirect('/admin/league&club');
         }
-
-        // Fetch the club (with populated league details) and all leagues in parallel
-        const [club, leagues] = await Promise.all([
-            Club.findById(clubId).populate('league'), // Added .populate('league') here
-            League.find().sort({ name: 1 })
-        ]);
-
-        if (!club) {
-            return res.redirect('/admin/league&club');
-        }
-
-        res.render('./adminViews/edit_club', {
-            pageTitle: 'Edit Club',
-            club,
-            leagues
-        });
-
-    } catch (error) {
-        console.error("Error loading edit club page:", error);
-        res.redirect('/admin/league&club');   
-    }
-},
+    },
 
     editClub: async (req, res) => {
         try {
@@ -1275,7 +1247,7 @@ module.exports = {
                 if (!allowedTypes.includes(req.file.mimetype)) {
                     return res.status(400).json({ success: false, message: "Invalid file type." });
                 }
-                newLogoPath = req.file.path; 
+                newLogoPath = req.file.path;
                 // Optional: Delete old club logo using fs.unlinkSync here if needed
             }
 
@@ -1298,39 +1270,39 @@ module.exports = {
     },
 
     deleteClub: async (req, res) => {
-    try {
-        const clubId = req.params.id;
+        try {
+            const clubId = req.params.id;
 
-        // 1. Validate ID format
-        if (!mongoose.Types.ObjectId.isValid(clubId)) {
-            return res.redirect('/admin/league&club');
-        }
-
-        // 2. Find club to get logo path
-        const club = await Club.findById(clubId);
-        
-        if (!club) {
-            return res.redirect('/admin/league&club');
-        }
-
-        // 3. Remove logo file from disk if it exists
-        if (club.logo) {
-            const fullPath = path.join(__dirname, '..', club.logo); 
-            if (fs.existsSync(fullPath)) {
-                fs.unlinkSync(fullPath);
+            // 1. Validate ID format
+            if (!mongoose.Types.ObjectId.isValid(clubId)) {
+                return res.redirect('/admin/league&club');
             }
+
+            // 2. Find club to get logo path
+            const club = await Club.findById(clubId);
+
+            if (!club) {
+                return res.redirect('/admin/league&club');
+            }
+
+            // 3. Remove logo file from disk if it exists
+            if (club.logo) {
+                const fullPath = path.join(__dirname, '..', club.logo);
+                if (fs.existsSync(fullPath)) {
+                    fs.unlinkSync(fullPath);
+                }
+            }
+
+            // 4. Delete document from MongoDB
+            await Club.findByIdAndDelete(clubId);
+
+            return res.redirect('/admin/league&club');
+
+        } catch (error) {
+            console.error("Error deleting club:", error);
+            return res.redirect('/admin/league&club');
         }
-
-        // 4. Delete document from MongoDB
-        await Club.findByIdAndDelete(clubId);
-
-        return res.redirect('/admin/league&club');
-
-    } catch (error) {
-        console.error("Error deleting club:", error);
-        return res.redirect('/admin/league&club');
-    }
-},
+    },
 
 
 }

@@ -29,6 +29,7 @@ module.exports = {
             // .populate("club")
             // .sort({ createdAt: -1 });
             context['jerseys'] = jerseys;
+            
 
             res.render("index", {
                 leagues,
@@ -81,6 +82,99 @@ module.exports = {
             res.status(500).send("Server Error");
         }
     },
+
+
+    get_all_product: async (req, res) => {
+        const context = []
+
+        try {
+
+            const leagues = await League.find();
+            // .sort({ name: 1 });
+            context['leagues'] = leagues;
+
+            const accounts = await BankAccount.find();
+            context['accounts'] = accounts;
+
+            const clubs = await Club.find();
+            // .populate("league")
+            // .sort({ name: 1 });
+            context['clubs'] = clubs;
+
+
+            const jerseys = await Jersey.find()
+                .populate("league")
+            // .populate("club")
+            // .sort({ createdAt: -1 });
+            context['jerseys'] = jerseys;
+
+            res.render("products", {
+                leagues,
+                clubs,
+                jerseys,
+                accounts
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            res.status(500).send("Server Error");
+        }
+
+    },
+
+    get_others: async (req, res) => {
+        const context = []
+
+        try {
+
+            const leagues = await League.find();
+            // .sort({ name: 1 });
+            context['leagues'] = leagues;
+
+            const accounts = await BankAccount.find();
+            context['accounts'] = accounts;
+
+            const clubs = await Club.find();
+            // .populate("league")
+            // .sort({ name: 1 });
+            context['clubs'] = clubs;
+
+
+            const jerseys = await Jersey.find()
+                .populate("league")
+            // .populate("club")
+            // .sort({ createdAt: -1 });
+            context['jerseys'] = jerseys;
+
+            res.render("others", {
+                leagues,
+                clubs,
+                jerseys,
+                accounts
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            res.status(500).send("Server Error");
+        }
+
+    },
+   
+    get_about: async (req, res) => {
+        try {     
+
+            res.render("about-us")
+            
+        } catch (error) {
+            
+        }
+    }
 
 
     

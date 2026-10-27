@@ -212,7 +212,6 @@
                 <!-- Form Layout -->
                 <form id="jerseyForm">
                     <div class="grid grid-cols-12 gap-gutter">
-
                         <!-- Left Column -->
                         <div class="col-span-12 lg:col-span-8 space-y-gutter">
                             <!-- Basic Info -->
@@ -226,45 +225,55 @@
                                             Details</h3>
                                     </div>
                                     <div class="space-y-md">
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                        <!-- Product Category Selection -->
+                                        <div class="flex flex-col gap-xs">
+                                            <label class="text-label-sm text-on-surface-variant">Product
+                                                Category</label>
+                                            <select id="category" name="category"
+                                                class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
+                                                <option value="Club">Club Team</option>
+                                                <!-- <option value="Country">National Team (Country)</option> -->
+                                                <option value="Other">Other / Retro / Special / National Team</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- League & Club (Hidden or shown conditionally based on category) -->
+                                        <div id="clubFieldsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-md">
                                             <div class="flex flex-col gap-xs">
                                                 <label class="text-label-sm text-on-surface-variant">League</label>
                                                 <select id="league"
                                                     class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
-
                                                     <option value="">Select League</option>
-
                                                     <% leagues.forEach(league=> { %>
-
                                                         <option value="<%= league._id %>">
                                                             <%= league.name %>
                                                         </option>
-
                                                         <% }) %>
-
                                                 </select>
                                             </div>
                                             <div class="flex flex-col gap-xs">
                                                 <label class="text-label-sm text-on-surface-variant">Club</label>
                                                 <select id="club"
                                                     class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
-
                                                     <option value="">Select Club</option>
-
                                                     <% clubs.forEach(club=> { %>
-
                                                         <option value="<%= club._id %>"
                                                             data-league="<%= club.league._id %>">
-
                                                             <%= club.name %>
-
                                                         </option>
-
                                                         <% }) %>
-
                                                 </select>
                                             </div>
                                         </div>
+
+                                        <!-- Country Field (Shown only when Country is selected) -->
+                                        <div id="countryFieldContainer" class="flex flex-col gap-xs hidden">
+                                            <label class="text-label-sm text-on-surface-variant">Country Name</label>
+                                            <input id="country"
+                                                class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
+                                                placeholder="e.g. Nigeria, Argentina" type="text" />
+                                        </div>
+
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
                                             <div class="flex flex-col gap-xs">
                                                 <label class="text-label-sm text-on-surface-variant">Jersey Name</label>
@@ -298,23 +307,23 @@
                                         </div>
 
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-
-                                                <div class="flex flex-col gap-xs">
-                                                    <label class="text-label-sm text-on-surface-variant">Primary Color</label>
-                                                    <input id="primaryColor" type="color"
-                                                        class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
-                                                </div>
-
-                                                <div class="flex flex-col gap-xs">
-                                                    <label class="text-label-sm text-on-surface-variant">Secondary Color</label>
-                                                    <input id="secondaryColor" type="color"
-                                                        class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
-                                                </div>
-
-</div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">Primary
+                                                    Color</label>
+                                                <input id="primaryColor" type="color"
+                                                    class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-on-surface-variant">Secondary
+                                                    Color</label>
+                                                <input id="secondaryColor" type="color"
+                                                    class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </section>
+
                             <!-- Sizes -->
                             <section
                                 class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
@@ -324,8 +333,7 @@
                                         <div class="flex items-center gap-2">
                                             <span class="material-symbols-outlined text-tertiary">inventory</span>
                                             <h3 class="font-headline-md text-headline-md text-primary">Sizes &amp;
-                                                Quantities
-                                            </h3>
+                                                Quantities</h3>
                                         </div>
                                         <span class="text-label-sm text-on-surface-variant italic">Stock per
                                             variant</span>
@@ -364,6 +372,7 @@
                                     </div>
                                 </div>
                             </section>
+
                             <!-- Pricing -->
                             <section
                                 class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
@@ -372,8 +381,7 @@
                                     <div class="flex items-center gap-2 mb-lg">
                                         <span class="material-symbols-outlined text-secondary">payments</span>
                                         <h3 class="font-headline-md text-headline-md text-primary">Pricing &amp;
-                                            Availability
-                                        </h3>
+                                            Availability</h3>
                                     </div>
                                     <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
                                         <div class="space-y-md">
@@ -429,6 +437,7 @@
                                 </div>
                             </section>
                         </div>
+
                         <!-- Right Column (Gallery) -->
                         <div class="col-span-12 lg:col-span-4">
                             <section
@@ -448,8 +457,7 @@
                                         </div>
                                         <p class="font-bold text-primary mb-1 text-center">Upload multiple images</p>
                                         <p class="text-on-surface-variant text-label-sm text-center">Drag &amp; drop
-                                            high-res
-                                            shots</p>
+                                            high-res shots</p>
                                         <input accept="image/*" class="hidden" id="fileInput" multiple type="file" />
                                     </div>
                                     <!-- Preview -->
@@ -468,7 +476,7 @@
                                             <div
                                                 class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-white">
                                                 <span class="text-label-sm font-bold">PRIMARY VIEW</span>
-                                                <button
+                                                <button type="button"
                                                     class="bg-white/20 hover:bg-white/40 p-1.5 rounded-lg backdrop-blur-md">
                                                     <span class="material-symbols-outlined text-sm">fullscreen</span>
                                                 </button>
@@ -537,48 +545,9 @@
         </script>
 
         <script>
-            document.addEventListener("DOMContentLoaded", () => {
 
-                const leagueSelect =
-                    document.getElementById("league");
-
-                const clubSelect =
-                    document.getElementById("club");
-
-                const allClubOptions =
-                    Array.from(clubSelect.options);
-
-                leagueSelect.addEventListener(
-                    "change",
-                    function () {
-
-                        const leagueId =
-                            this.value;
-
-                        clubSelect.innerHTML =
-                            '<option value="">Select Club</option>';
-
-                        allClubOptions.forEach(option => {
-
-                            if (
-                                !option.value ||
-                                option.dataset.league === leagueId
-                            ) {
-
-                                clubSelect.appendChild(
-                                    option.cloneNode(true)
-                                );
-
-                            }
-
-                        });
-
-                    }
-                );
-
-            });
         </script>
-        
+
         <script src="/formHandler/image_preview.js"></script>
 
         <script src="/formHandler/jersey.js"></script>

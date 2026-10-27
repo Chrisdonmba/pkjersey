@@ -197,340 +197,298 @@
             id="main-content">
             <div class="max-w-6xl mx-auto">
                 <!-- Header Section -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-4">
-                    <div>
-                        <h2
-                            class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
-                            Register New Product</h2>
-                        <p class="text-on-surface-variant mt-1 text-sm md:text-base">Populate the elite jersey database
-                            with
-                            precise details.</p>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-4">
+                        <div>
+                            <h2
+                                class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary tracking-tight">
+                                Register New Product</h2>
+                            <p class="text-on-surface-variant mt-1 text-sm md:text-base">Populate the elite jersey database
+                                with
+                                precise details.</p>
+                        </div>
+
                     </div>
 
-                </div>
+                    <!-- Form Layout -->
+                    <form id="jerseyForm" enctype="multipart/form-data">
+                        <div class="grid grid-cols-12 gap-gutter">
 
-                <!-- Form Layout -->
-                <form
-    id="jerseyForm"
-    action="/admin/update-jersey/<%= jersey._id %>"
-    method="POST"
-    enctype="multipart/form-data">
-                    <div class="grid grid-cols-12 gap-gutter">
-
-                        <!-- Left Column -->
-                        <div class="col-span-12 lg:col-span-8 space-y-gutter">
-                            <!-- Basic Info -->
-                            <section
-                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-                                <div class="h-1 w-full bg-secondary"></div>
-                                <div class="p-lg">
-                                    <div class="flex items-center gap-2 mb-lg">
-                                        <span class="material-symbols-outlined text-secondary">shield</span>
-                                        <h3 class="font-headline-md text-headline-md text-primary">Identity &amp;
-                                            Details</h3>
-                                    </div>
-                                    <div class="space-y-md">
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-                                            <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">League</label>
-                                                <select
-    id="league"
-    name="league"
-    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
-
-    <option value="">Select League</option>
-
-    <% leagues.forEach(league => { %>
-
-        <option
-            value="<%= league._id %>"
-            <%= String(jersey.league._id) === String(league._id) ? "selected" : "" %>>
-
-            <%= league.name %>
-
-        </option>
-
-    <% }) %>
-
-</select>
-                                            </div>
-                                            <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">Club</label>
-                                                <select
-    id="club"
-    name="club"
-    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
-
-    <option value="">Select Club</option>
-
-    <% clubs.forEach(club => { %>
-
-        <option
-            value="<%= club._id %>"
-            data-league="<%= club.league._id %>"
-            <%= String(jersey.club._id) === String(club._id) ? "selected" : "" %>>
-
-            <%= club.name %>
-
-        </option>
-
-    <% }) %>
-
-</select>
-                                            </div>
+                            <!-- Left Column -->
+                            <div class="col-span-12 lg:col-span-8 space-y-gutter">
+                                <!-- Basic Info -->
+                                <section
+                                    class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+                                    <div class="h-1 w-full bg-secondary"></div>
+                                    <div class="p-lg">
+                                        <div class="flex items-center gap-2 mb-lg">
+                                            <span class="material-symbols-outlined text-secondary">shield</span>
+                                            <h3 class="font-headline-md text-headline-md text-primary">Identity &amp;
+                                                Details</h3>
                                         </div>
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-                                            <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">Jersey Name</label>
-                                                <input
-    id="jerseyName"
-    name="name"
-    value="<%= jersey.name %>"
-    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
-    type="text">
+                                        <div class="space-y-md">
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">League</label>
+                                                    <select id="league" name="league"
+                                                        class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
+
+                                                        <option value="">Select League</option>
+
+                                                        <% leagues.forEach(league=> { %>
+
+                                                            <option value="<%= league._id %>"
+                                                                <%=String(jersey.league._id)===String(league._id)
+                                                                ? "selected" : "" %>>
+
+                                                                <%= league.name %>
+
+                                                            </option>
+
+                                                            <% }) %>
+
+                                                    </select>
+                                                </div>
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Club</label>
+                                                    <select id="club" name="club"
+                                                        class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
+
+                                                        <option value="">Select Club</option>
+
+                                                        <% clubs.forEach(club=> { %>
+
+                                                            <option value="<%= club._id %>"
+                                                                data-league="<%= club.league._id %>"
+                                                                <%=String(jersey.club._id)===String(club._id) ? "selected"
+                                                                : "" %>>
+
+                                                                <%= club.name %>
+
+                                                            </option>
+
+                                                            <% }) %>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Jersey Name</label>
+                                                    <input id="jerseyName" name="name" value="<%= jersey.name %>"
+                                                        class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
+                                                        type="text">
+                                                </div>
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Season</label>
+                                                    <input id="season" name="season" value="<%= jersey.season %>"
+                                                        class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
+                                                        type="text">
+                                                </div>
                                             </div>
                                             <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">Season</label>
-                                                <input
-    id="season"
-    name="season"
-    value="<%= jersey.season %>"
-    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"
-    type="text">
+                                                <label class="text-label-sm text-on-surface-variant">Jersey Type</label>
+                                                <select id="jerseyType" name="jerseyType"
+                                                    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
+
+                                                    <option value="Home" <%=jersey.jerseyType==="Home" ? "selected" :"" %>>
+                                                        Home
+                                                    </option>
+
+                                                    <option value="Away" <%=jersey.jerseyType==="Away" ? "selected" :"" %>>
+                                                        Away
+                                                    </option>
+
+                                                    <option value="Third" <%=jersey.jerseyType==="Third" ? "selected" :"" %>
+                                                        >
+                                                        Third
+                                                    </option>
+
+                                                    <option value="Goalkeeper" <%=jersey.jerseyType==="Goalkeeper"
+                                                        ? "selected" :"" %>>
+                                                        Goalkeeper
+                                                    </option>
+
+                                                </select>
                                             </div>
-                                        </div>
-                                        <div class="flex flex-col gap-xs">
-                                            <label class="text-label-sm text-on-surface-variant">Jersey Type</label>
-                                            <select
-    id="jerseyType"
-    name="jerseyType"
-    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all bg-surface-container-lowest text-sm">
-
-    <option value="Home" <%= jersey.jerseyType==="Home" ? "selected":"" %>>
-        Home
-    </option>
-
-    <option value="Away" <%= jersey.jerseyType==="Away" ? "selected":"" %>>
-        Away
-    </option>
-
-    <option value="Third" <%= jersey.jerseyType==="Third" ? "selected":"" %>>
-        Third
-    </option>
-
-    <option value="Goalkeeper" <%= jersey.jerseyType==="Goalkeeper" ? "selected":"" %>>
-        Goalkeeper
-    </option>
-
-</select>
-                                        </div>
-                                        <div class="flex flex-col gap-xs">
-                                            <label class="text-label-sm text-on-surface-variant">Description</label>
-                                            <textarea
-    id="description"
-    name="description"
-    rows="4"
-    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"><%= jersey.description %></textarea>
-                                        </div>
-
-                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
-
                                             <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">Primary
-                                                    Color</label>
-                                                <input id="primaryColor" type="color"
-                                                    class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
+                                                <label class="text-label-sm text-on-surface-variant">Description</label>
+                                                <textarea id="description" name="description" rows="4"
+                                                    class="border border-outline-variant rounded-lg p-3 form-input-focus transition-all text-sm"><%= jersey.description %></textarea>
                                             </div>
 
-                                            <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">Secondary
-                                                    Color</label>
-                                                <input id="secondaryColor" type="color"
-                                                    class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
-                                            </div>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
 
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Primary
+                                                        Color</label>
+                                                    <input id="primaryColor" type="color"
+                                                        class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
+                                                </div>
+
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Secondary
+                                                        Color</label>
+                                                    <input id="secondaryColor" type="color"
+                                                        class="w-full h-12 border border-outline-variant rounded-lg cursor-pointer" />
+                                                </div>
+
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            </section>
-                            <!-- Sizes -->
-                            <section
-                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-                                <div class="h-1 w-full bg-tertiary-container"></div>
-                                <div class="p-lg">
-                                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-2">
-                                        <div class="flex items-center gap-2">
-                                            <span class="material-symbols-outlined text-tertiary">inventory</span>
-                                            <h3 class="font-headline-md text-headline-md text-primary">Sizes &amp;
-                                                Quantities
+                                </section>
+                                <!-- Sizes -->
+                                <section
+                                    class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+                                    <div class="h-1 w-full bg-tertiary-container"></div>
+                                    <div class="p-lg">
+                                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-lg gap-2">
+                                            <div class="flex items-center gap-2">
+                                                <span class="material-symbols-outlined text-tertiary">inventory</span>
+                                                <h3 class="font-headline-md text-headline-md text-primary">Sizes &amp;
+                                                    Quantities
+                                                </h3>
+                                            </div>
+                                            <span class="text-label-sm text-on-surface-variant italic">Stock per
+                                                variant</span>
+                                        </div>
+                                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-md">
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-center font-bold">S</label>
+                                                <input id="sizeS" name="sizeS" type="number"
+                                                    value="<%= jersey.sizes.find(s=>s.size==='S')?.quantity || 0 %>"
+                                                    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-center font-bold">M</label>
+                                                <input id="sizeM" name="sizeM" type="number"
+                                                    value="<%= jersey.sizes.find(s=>s.size==='M')?.quantity || 0 %>"
+                                                    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-center font-bold">L</label>
+                                                <input id="sizeL" name="sizeL" type="number"
+                                                    value="<%= jersey.sizes.find(s=>s.size==='L')?.quantity || 0 %>"
+                                                    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-center font-bold">XL</label>
+                                                <input id="sizeXL" name="sizeXL" type="number"
+                                                    value="<%= jersey.sizes.find(s=>s.size==='XL')?.quantity || 0 %>"
+                                                    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
+                                            </div>
+                                            <div class="flex flex-col gap-xs">
+                                                <label class="text-label-sm text-center font-bold">XXL</label>
+                                                <input id="sizeXXL" name="sizeXXL" type="number"
+                                                    value="<%= jersey.sizes.find(s=>s.size==='XXL')?.quantity || 0 %>"
+                                                    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </section>
+                                <!-- Pricing -->
+                                <section
+                                    class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+                                    <div class="h-1 w-full bg-secondary-fixed"></div>
+                                    <div class="p-lg">
+                                        <div class="flex items-center gap-2 mb-lg">
+                                            <span class="material-symbols-outlined text-secondary">payments</span>
+                                            <h3 class="font-headline-md text-headline-md text-primary">Pricing &amp;
+                                                Availability
                                             </h3>
                                         </div>
-                                        <span class="text-label-sm text-on-surface-variant italic">Stock per
-                                            variant</span>
-                                    </div>
-                                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-md">
-                                        <div class="flex flex-col gap-xs">
-                                            <label class="text-label-sm text-center font-bold">S</label>
-                                            <input
-    id="sizeS"
-    name="sizeS"
-    type="number"
-    value="<%= jersey.sizes.find(s=>s.size==='S')?.quantity || 0 %>"
-    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
-                                        </div>
-                                        <div class="flex flex-col gap-xs">
-                                            <label class="text-label-sm text-center font-bold">M</label>
-                                            <input
-    id="sizeM"
-    name="sizeM"
-    type="number"
-    value="<%= jersey.sizes.find(s=>s.size==='M')?.quantity || 0 %>"
-    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
-                                        </div>
-                                        <div class="flex flex-col gap-xs">
-                                            <label class="text-label-sm text-center font-bold">L</label>
-                                            <input
-    id="sizeL"
-    name="sizeL"
-    type="number"
-    value="<%= jersey.sizes.find(s=>s.size==='L')?.quantity || 0 %>"
-    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
-                                        </div>
-                                        <div class="flex flex-col gap-xs">
-                                            <label class="text-label-sm text-center font-bold">XL</label>
-                                            <input
-    id="sizeXL"
-    name="sizeXL"
-    type="number"
-    value="<%= jersey.sizes.find(s=>s.size==='XL')?.quantity || 0 %>"
-    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
-                                        </div>
-                                        <div class="flex flex-col gap-xs">
-                                            <label class="text-label-sm text-center font-bold">XXL</label>
-                                            <input
-    id="sizeXXL"
-    name="sizeXXL"
-    type="number"
-    value="<%= jersey.sizes.find(s=>s.size==='XXL')?.quantity || 0 %>"
-    class="border border-outline-variant rounded-lg p-3 text-center form-input-focus transition-all font-data-mono text-sm">
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                            <!-- Pricing -->
-                            <section
-                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
-                                <div class="h-1 w-full bg-secondary-fixed"></div>
-                                <div class="p-lg">
-                                    <div class="flex items-center gap-2 mb-lg">
-                                        <span class="material-symbols-outlined text-secondary">payments</span>
-                                        <h3 class="font-headline-md text-headline-md text-primary">Pricing &amp;
-                                            Availability
-                                        </h3>
-                                    </div>
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
-                                        <div class="space-y-md">
-                                            <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">Base Price
-                                                    (USD)</label>
-                                                <div class="relative">
-                                                    <span
-                                                        class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">$</span>
-                                                    <input
-    id="price"
-    name="price"
-    value="<%= jersey.price %>"
-    class="w-full border border-outline-variant rounded-lg p-3 pl-8 form-input-focus transition-all font-data-mono text-sm"
-    type="number">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+                                            <div class="space-y-md">
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Base Price
+                                                        (₦)</label>
+                                                    <div class="relative">
+                                                        <span
+                                                            class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">₦</span>
+                                                        <input id="price" name="price" value="<%= jersey.price %>"
+                                                            class="w-full border border-outline-variant rounded-lg p-3 pl-8 form-input-focus transition-all font-data-mono text-sm"
+                                                            type="number">
+                                                    </div>
+                                                </div>
+                                                <div class="flex flex-col gap-xs">
+                                                    <label class="text-label-sm text-on-surface-variant">Discount Price
+                                                        (₦)</label>
+                                                    <div class="relative">
+                                                        <span
+                                                            class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">₦</span>
+                                                        <input id="discountPrice" name="discountPrice"
+                                                            value="<%= jersey.discountPrice || '' %>"
+                                                            class="w-full border border-outline-variant rounded-lg p-3 pl-8 form-input-focus transition-all font-data-mono text-sm"
+                                                            type="number">
+                                                    </div>
                                                 </div>
                                             </div>
-                                            <div class="flex flex-col gap-xs">
-                                                <label class="text-label-sm text-on-surface-variant">Discount Price
-                                                    (USD)</label>
-                                                <div class="relative">
-                                                    <span
-                                                        class="absolute left-3 top-1/2 -translate-y-1/2 text-outline">$</span>
-                                                    <input
-    id="discountPrice"
-    name="discountPrice"
-    value="<%= jersey.discountPrice || '' %>"
-    class="w-full border border-outline-variant rounded-lg p-3 pl-8 form-input-focus transition-all font-data-mono text-sm"
-    type="number">
+                                            <div
+                                                class="flex flex-col justify-center gap-6 md:border-l md:border-outline-variant md:pl-xl pt-6 md:pt-0">
+                                                <div class="flex items-center justify-between">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-primary">Featured Product</span>
+                                                        <span class="text-label-sm text-on-surface-variant">Promote on
+                                                            homepage</span>
+                                                    </div>
+                                                    <label class="toggle-switch">
+                                                        <input id="featured" name="featured" type="checkbox"
+                                                            <%=jersey.featured ? "checked" : "" %>>
+                                                        <span class="toggle-slider"></span>
+                                                    </label>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <div class="flex flex-col">
+                                                        <span class="font-bold text-primary">In Stock</span>
+                                                        <span class="text-label-sm text-on-surface-variant">Enable for
+                                                            purchase</span>
+                                                    </div>
+                                                    <label class="toggle-switch">
+                                                        <input id="inStock" name="inStock" type="checkbox" <%=jersey.inStock
+                                                            ? "checked" : "" %>>
+                                                        <span class="toggle-slider"></span>
+                                                    </label>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div
-                                            class="flex flex-col justify-center gap-6 md:border-l md:border-outline-variant md:pl-xl pt-6 md:pt-0">
-                                            <div class="flex items-center justify-between">
-                                                <div class="flex flex-col">
-                                                    <span class="font-bold text-primary">Featured Product</span>
-                                                    <span class="text-label-sm text-on-surface-variant">Promote on
-                                                        homepage</span>
-                                                </div>
-                                                <label class="toggle-switch">
-                                                    <input
-    id="featured"
-    name="featured"
-    type="checkbox"
-    <%= jersey.featured ? "checked" : "" %>>
-                                                    <span class="toggle-slider"></span>
-                                                </label>
-                                            </div>
-                                            <div class="flex items-center justify-between">
-                                                <div class="flex flex-col">
-                                                    <span class="font-bold text-primary">In Stock</span>
-                                                    <span class="text-label-sm text-on-surface-variant">Enable for
-                                                        purchase</span>
-                                                </div>
-                                                <label class="toggle-switch">
-                                                    <input
-    id="inStock"
-    name="inStock"
-    type="checkbox"
-    <%= jersey.inStock ? "checked" : "" %>>
-                                                    <span class="toggle-slider"></span>
-                                                </label>
-                                            </div>
+                                    </div>
+                                </section>
+                            </div>
+                            <!-- Right Column (Gallery) -->
+                            <div class="col-span-12 lg:col-span-4">
+                                <section
+                                    class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm lg:sticky lg:top-24">
+                                    <div class="p-lg flex flex-col h-full">
+                                        <div class="flex items-center gap-2 mb-lg">
+                                            <span class="material-symbols-outlined text-secondary">collections</span>
+                                            <h3 class="font-headline-md text-headline-md text-primary">Product Gallery</h3>
                                         </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <!-- Right Column (Gallery) -->
-                        <div class="col-span-12 lg:col-span-4">
-                            <section
-                                class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm lg:sticky lg:top-24">
-                                <div class="p-lg flex flex-col h-full">
-                                    <div class="flex items-center gap-2 mb-lg">
-                                        <span class="material-symbols-outlined text-secondary">collections</span>
-                                        <h3 class="font-headline-md text-headline-md text-primary">Product Gallery</h3>
-                                    </div>
-                                    <!-- Upload Zone -->
-                                    <div class="flex flex-col items-center justify-center border-2 border-dashed border-outline-variant rounded-xl p-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group"
-                                        id="dropZone">
-                                        <div
-                                            class="bg-surface-container-highest p-4 rounded-full mb-4 group-hover:scale-110 transition-transform">
-                                            <span
-                                                class="material-symbols-outlined text-secondary text-4xl">add_photo_alternate</span>
+                                        <!-- Upload Zone -->
+                                        <div class="flex flex-col items-center justify-center border-2 border-dashed border-outline-variant rounded-xl p-lg bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer group"
+                                            id="dropZone">
+                                            <div
+                                                class="bg-surface-container-highest p-4 rounded-full mb-4 group-hover:scale-110 transition-transform">
+                                                <span
+                                                    class="material-symbols-outlined text-secondary text-4xl">add_photo_alternate</span>
+                                            </div>
+                                            <p class="font-bold text-primary mb-1 text-center">Upload multiple images</p>
+                                            <p class="text-on-surface-variant text-label-sm text-center">Drag &amp; drop
+                                                high-res
+                                                shots</p>
+                                            <input accept="image/*" class="hidden" name="images" id="fileInput" multiple type="file" />
                                         </div>
-                                        <p class="font-bold text-primary mb-1 text-center">Upload multiple images</p>
-                                        <p class="text-on-surface-variant text-label-sm text-center">Drag &amp; drop
-                                            high-res
-                                            shots</p>
-                                        <input accept="image/*" class="hidden" id="fileInput" multiple type="file" />
-                                    </div>
-                                    <!-- Preview -->
-                                    <div class="mt-lg">
-                                        <label
-                                            class="text-label-sm text-on-surface-variant block mb-2 uppercase tracking-widest font-bold">Active
-                                            Selection</label>
-                                        <div
-                                            class="aspect-[4/5] rounded-xl bg-surface-container border border-outline-variant overflow-hidden relative group">
-                                            <img alt="Product Preview"
-                                                class="h-full w-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
-                                                id="previewImg"
-                                                src="<%= jersey.images.length ? jersey.images[0] : '/assets/img/no-image.jpg' %>"
-                                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent">
+                                        <!-- Preview -->
+                                        <div class="mt-lg">
+                                            <label
+                                                class="text-label-sm text-on-surface-variant block mb-2 uppercase tracking-widest font-bold">Active
+                                                Selection</label>
+                                            <div
+                                                class="aspect-[4/5] rounded-xl bg-surface-container border border-outline-variant overflow-hidden relative group">
+                                                <img alt="Product Preview"
+                                                    class="h-full w-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                                                    id="previewImg"
+                                                    src="<%= jersey.images.length ? jersey.images[0] : '/assets/img/no-image.jpg' %>"
+                                                    <div
+                                                    class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent">
                                             </div>
                                             <div
                                                 class="absolute bottom-4 left-4 right-4 flex justify-between items-center text-white">
@@ -554,7 +512,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
+                            </div>
                             </section>
                         </div>
 
@@ -566,8 +524,8 @@
                                 Save Product
                             </button>
                         </div>
-                    </div>
-                </form>
+           
+                    </form>
             </div>
         </main>
 
@@ -647,8 +605,10 @@
         </script>
 
         <script src="/formHandler/image_preview.js"></script>
+        <script src="/formHandler/updateJersey.js"></script>
 
-        <script src="/formHandler/jersey.js"></script>
+
+        <!-- <script src="/formHandler/jersey.js"></script> -->
 </body>
 
 </html>
